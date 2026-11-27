@@ -40,6 +40,9 @@ yarn-error.log*
 .playwright-mcp/
 .verify-tmp/
 
+# impeccable: per-developer local overrides, never shared
+.impeccable/config.local.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
