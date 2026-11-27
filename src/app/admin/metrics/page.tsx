@@ -85,26 +85,37 @@ export default async function AdminMetricsPage() {
   ];
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">מדדים</h1>
-      <table className="w-full max-w-2xl border-collapse text-sm">
-        <thead>
-          <tr className="border-b border-zinc-300 text-right dark:border-zinc-700">
-            <th className="py-2">מדד</th>
-            <th className="py-2">ערך</th>
-            <th className="py-2">נוסחה</th>
-          </tr>
-        </thead>
-        <tbody>
-          {metrics.map((m) => (
-            <tr key={m.label} className="border-b border-zinc-200 dark:border-zinc-800">
-              <td className="py-2 font-medium">{m.label}</td>
-              <td className="py-2">{m.value}</td>
-              <td className="py-2 text-zinc-600 dark:text-zinc-400">{m.formula}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <main className="flex flex-1 flex-col gap-6 p-6 md:p-10">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+        <h1 className="text-2xl font-semibold">מדדים</h1>
+        <div className="overflow-x-auto rounded-md border border-border bg-surface">
+          <table className="w-full min-w-150 border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border text-start">
+                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">מדד</th>
+                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">ערך</th>
+                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">
+                  נוסחה
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {metrics.map((m, i) => (
+                <tr
+                  key={m.label}
+                  className={i < metrics.length - 1 ? "border-b border-border" : ""}
+                >
+                  <td className="px-4 py-3 font-medium text-foreground">{m.label}</td>
+                  <td className="px-4 py-3 tabular-nums font-medium text-foreground">
+                    {m.value}
+                  </td>
+                  <td className="px-4 py-3 text-muted-foreground">{m.formula}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </main>
   );
 }

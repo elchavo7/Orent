@@ -1,8 +1,11 @@
 "use client";
 
+import { Loader2, Upload } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/input";
 import type { CategorySchemaDefinition } from "@/lib/categories";
 import { createClient } from "@/lib/supabase/client";
 import { createListing } from "./actions";
@@ -92,163 +95,197 @@ export function ListingForm({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-4">
-      <label className="flex flex-col gap-1">
-        {t("fields.title")}
-        <input
-          name="title"
-          required
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
+    <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-6">
+      <fieldset className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
+        <legend className="mb-1 px-1 text-sm font-semibold text-foreground">
+          {t("sections.details")}
+        </legend>
 
-      <label className="flex flex-col gap-1">
-        {t("fields.description")}
-        <textarea
-          name="description"
-          required
-          rows={4}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.category")}
-        <select
-          value={categoryId}
-          onChange={(e) => {
-            setCategoryId(Number(e.target.value));
-            setAttributes({});
-          }}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        >
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {categoryName(c)}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      {selectedCategory?.schemaDefinition.fields.map((field) => (
-        <label key={field.key} className="flex flex-col gap-1">
-          {field.label}
-          {field.required ? " *" : ""}
-          {field.type === "enum" ? (
-            <select
-              required={field.required}
-              value={(attributes[field.key] as string) ?? ""}
-              onChange={(e) =>
-                setAttributes((prev) => ({ ...prev, [field.key]: e.target.value }))
-              }
-              className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-            >
-              <option value="" disabled>
-                {t("selectPlaceholder")}
-              </option>
-              {field.options?.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          ) : field.type === "boolean" ? (
-            <input
-              type="checkbox"
-              checked={Boolean(attributes[field.key])}
-              onChange={(e) =>
-                setAttributes((prev) => ({ ...prev, [field.key]: e.target.checked }))
-              }
-            />
-          ) : (
-            <input
-              type={field.type === "number" ? "number" : "text"}
-              required={field.required}
-              value={(attributes[field.key] as string) ?? ""}
-              onChange={(e) =>
-                setAttributes((prev) => ({ ...prev, [field.key]: e.target.value }))
-              }
-              className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-            />
-          )}
-        </label>
-      ))}
-
-      <label className="flex flex-col gap-1">
-        {t("fields.pricePerDay")}
-        <input
-          name="pricePerDay"
-          type="number"
-          min="0"
-          step="0.01"
-          required
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.minRentalDays")}
-        <input
-          name="minRentalDays"
-          type="number"
-          min="1"
-          defaultValue={1}
-          required
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.depositAmount")}
-        <input
-          name="depositAmount"
-          type="number"
-          min="0"
-          step="0.01"
-          defaultValue={0}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.locationArea")}
-        <input
-          name="locationArea"
-          required
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.locationExact")}
-        <input
-          name="locationExact"
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1">
-        {t("fields.photos")}
-        <input type="file" accept="image/*" multiple onChange={handlePhotoSelect} />
-      </label>
-      {uploading && <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("uploadingPhotos")}</p>}
-      {photos.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {photos.map((url) => (
-            // eslint-disable-next-line @next/next/no-img-element -- public storage URL, not an optimizable static asset
-            <img key={url} src={url} alt="" className="h-16 w-16 rounded object-cover" />
-          ))}
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="title">{t("fields.title")}</Label>
+          <Input id="title" name="title" required />
         </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="description">{t("fields.description")}</Label>
+          <Textarea id="description" name="description" required rows={4} />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="categoryId">{t("fields.category")}</Label>
+          <Select
+            id="categoryId"
+            value={categoryId}
+            onChange={(e) => {
+              setCategoryId(Number(e.target.value));
+              setAttributes({});
+            }}
+          >
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {categoryName(c)}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="pricePerDay">{t("fields.pricePerDay")}</Label>
+          <Input
+            id="pricePerDay"
+            name="pricePerDay"
+            type="number"
+            min="0"
+            step="0.01"
+            inputMode="decimal"
+            className="tabular-nums"
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="minRentalDays">{t("fields.minRentalDays")}</Label>
+          <Input
+            id="minRentalDays"
+            name="minRentalDays"
+            type="number"
+            min="1"
+            defaultValue={1}
+            className="tabular-nums"
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="depositAmount">{t("fields.depositAmount")}</Label>
+          <Input
+            id="depositAmount"
+            name="depositAmount"
+            type="number"
+            min="0"
+            step="0.01"
+            inputMode="decimal"
+            defaultValue={0}
+            className="tabular-nums"
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="locationArea">{t("fields.locationArea")}</Label>
+          <Input id="locationArea" name="locationArea" required />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="locationExact">{t("fields.locationExact")}</Label>
+          <Input id="locationExact" name="locationExact" />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col items-start gap-3 rounded-md border border-dashed border-border bg-surface-muted p-4">
+            <label
+              htmlFor="photos"
+              className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent hover:underline"
+            >
+              <Upload className="h-4 w-4" strokeWidth={1.5} />
+              {t("fields.photos")}
+            </label>
+            <input
+              id="photos"
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handlePhotoSelect}
+              className="sr-only"
+            />
+            {uploading && (
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
+                {t("uploadingPhotos")}
+              </p>
+            )}
+            {photos.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {photos.map((url) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- public storage URL, not an optimizable static asset
+                  <img
+                    key={url}
+                    src={url}
+                    alt=""
+                    className="h-16 w-16 rounded-md border border-border object-cover"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </fieldset>
+
+      {selectedCategory && selectedCategory.schemaDefinition.fields.length > 0 && (
+        <fieldset className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
+          <legend className="mb-1 px-1 text-sm font-semibold text-foreground">
+            {t("sections.categoryFields")}
+          </legend>
+
+          {selectedCategory.schemaDefinition.fields.map((field) =>
+            field.type === "boolean" ? (
+              <label key={field.key} className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <input
+                  type="checkbox"
+                  checked={Boolean(attributes[field.key])}
+                  onChange={(e) =>
+                    setAttributes((prev) => ({ ...prev, [field.key]: e.target.checked }))
+                  }
+                  className="h-4 w-4 rounded border-border accent-accent"
+                />
+                {field.label}
+              </label>
+            ) : (
+              <div key={field.key} className="flex flex-col gap-1">
+                <Label htmlFor={`attr-${field.key}`}>
+                  {field.label}
+                  {field.required ? " *" : ""}
+                </Label>
+                {field.type === "enum" ? (
+                  <Select
+                    id={`attr-${field.key}`}
+                    required={field.required}
+                    value={(attributes[field.key] as string) ?? ""}
+                    onChange={(e) =>
+                      setAttributes((prev) => ({ ...prev, [field.key]: e.target.value }))
+                    }
+                  >
+                    <option value="" disabled>
+                      {t("selectPlaceholder")}
+                    </option>
+                    {field.options?.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </Select>
+                ) : (
+                  <Input
+                    id={`attr-${field.key}`}
+                    type={field.type === "number" ? "number" : "text"}
+                    inputMode={field.type === "number" ? "decimal" : undefined}
+                    required={field.required}
+                    value={(attributes[field.key] as string) ?? ""}
+                    onChange={(e) =>
+                      setAttributes((prev) => ({ ...prev, [field.key]: e.target.value }))
+                    }
+                  />
+                )}
+              </div>
+            ),
+          )}
+        </fieldset>
       )}
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button
-        type="submit"
-        disabled={submitting || uploading}
-        className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-      >
+      <FieldError>{error}</FieldError>
+      <Button type="submit" disabled={submitting || uploading}>
+        {submitting && <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />}
         {t("submit")}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -22,7 +22,7 @@ export async function updateSettings(input: SettingsInput): Promise<Result> {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user || !isAdminEmail(user.email)) {
-    return { ok: false, error: "Forbidden" };
+    return { ok: false, error: "אין הרשאה" };
   }
 
   if (
@@ -31,7 +31,7 @@ export async function updateSettings(input: SettingsInput): Promise<Result> {
     !Number.isInteger(input.claimWindowHours) ||
     (input.paymentMode !== "mock" && input.paymentMode !== "live")
   ) {
-    return { ok: false, error: "Invalid input" };
+    return { ok: false, error: "קלט לא תקין" };
   }
 
   const db = getDb();

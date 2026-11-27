@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray } from "drizzle-orm";
+import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/lib/db";
 import { bookingEvents, bookings, listings } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
@@ -67,36 +68,60 @@ export default async function AdminDisputesPage() {
   );
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">תביעות ודיווחי איחור</h1>
-      {rows.length === 0 && <p>אין תביעות פתוחות.</p>}
-      <ul className="flex w-full max-w-md flex-col gap-4">
-        {rows.map((b) => (
-          <li
-            key={b.id}
-            className="flex flex-col gap-2 rounded border border-zinc-300 p-4 dark:border-zinc-700"
-          >
-            <span className="font-medium">{b.listingTitle}</span>
-            <span className="text-sm text-zinc-600 dark:text-zinc-400">
-              {b.trigger ? TRIGGER_LABELS[b.trigger.type] ?? b.trigger.type : "—"}
-            </span>
-            {b.trigger?.notes && <p className="text-sm">{b.trigger.notes}</p>}
-            {b.signedUrl && (
-              // eslint-disable-next-line @next/next/no-img-element -- signed URL, not an optimizable static asset
-              <img
-                src={b.signedUrl}
-                alt="תיעוד התביעה"
-                className="max-w-xs rounded border"
-              />
-            )}
-            <p className="text-sm">
-              פיקדון: ₪{b.depositAmount} · דמי השכרה: ₪{b.rentalFee} · עמלה:{" "}
-              {b.commissionRateSnapshot}%
+    <main className="flex flex-1 flex-col gap-6 p-6 md:p-10">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <h1 className="text-2xl font-semibold">תביעות ודיווחי איחור</h1>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            תביעות פתוחות {rows.length > 0 && `(${rows.length})`}
+          </h2>
+          {rows.length === 0 ? (
+            <p className="rounded-md border border-border bg-surface p-4 text-sm text-muted-foreground">
+              אין תביעות פתוחות.
             </p>
-            <ResolveForm bookingId={b.id} depositAmount={b.depositAmount} />
-          </li>
-        ))}
-      </ul>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {rows.map((b) => (
+                <li
+                  key={b.id}
+                  className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-foreground">{b.listingTitle}</span>
+                    {b.trigger ? (
+                      <Badge tone="danger">
+                        {TRIGGER_LABELS[b.trigger.type] ?? b.trigger.type}
+                      </Badge>
+                    ) : (
+                      <span className="text-sm text-muted-foreground">—</span>
+                    )}
+                  </div>
+                  {b.trigger?.notes && (
+                    <p className="text-sm text-foreground">{b.trigger.notes}</p>
+                  )}
+                  {b.signedUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element -- signed URL, not an optimizable static asset
+                    <img
+                      src={b.signedUrl}
+                      alt="תיעוד התביעה"
+                      width={320}
+                      height={200}
+                      className="h-48 w-full max-w-xs rounded-md border border-border bg-surface-muted object-cover"
+                    />
+                  )}
+                  <ResolveForm
+                    bookingId={b.id}
+                    rentalFee={b.rentalFee}
+                    depositAmount={b.depositAmount}
+                    commissionRateSnapshot={b.commissionRateSnapshot}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

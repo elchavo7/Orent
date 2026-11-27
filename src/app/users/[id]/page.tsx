@@ -1,6 +1,8 @@
 import { avg, count, desc, eq } from "drizzle-orm";
+import { Star } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { RatingStars } from "@/components/ui/rating-stars";
 import { getDb } from "@/lib/db";
 import { reviews, users } from "@/lib/schema";
 
@@ -35,32 +37,42 @@ export default async function UserProfilePage({
 
   const t = await getTranslations("users.profile");
   const locale = await getLocale();
+  const hasReviews = agg.total > 0;
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-4 p-16">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      {agg.total === 0 ? (
-        <p className="text-zinc-600 dark:text-zinc-400">{t("noReviews")}</p>
+    <main className="flex flex-1 flex-col items-center gap-8 px-6 py-16">
+      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+
+      {hasReviews ? (
+        <div className="flex w-full max-w-md flex-col items-center gap-2 rounded-lg border border-border bg-surface px-6 py-8 text-center">
+          <p className="text-4xl font-semibold tabular-nums">{Number(agg.average).toFixed(1)}</p>
+          <RatingStars rating={Number(agg.average)} size={20} />
+          <p className="text-sm text-muted-foreground">{t("reviewCount", { count: agg.total })}</p>
+        </div>
       ) : (
-        <p className="text-lg">
-          {t("ratingCount", { rating: Number(agg.average).toFixed(1), count: agg.total })}
-        </p>
+        <div className="flex w-full max-w-md flex-col items-center gap-2 rounded-lg border border-dashed border-border px-6 py-10 text-center">
+          <Star size={28} strokeWidth={1.5} className="text-muted-foreground" />
+          <p className="text-muted-foreground">{t("noReviews")}</p>
+        </div>
       )}
-      <ul className="flex w-full max-w-md flex-col gap-3">
-        {reviewRows.map((r, i) => (
-          <li key={i} className="rounded border border-zinc-300 p-4 dark:border-zinc-700">
-            <p>
-              {"★".repeat(r.rating)}
-              {"☆".repeat(5 - r.rating)}
-            </p>
-            {/* comment is user-generated content — rendered exactly as authored, never translated */}
-            {r.comment && <p className="text-sm">{r.comment}</p>}
-            <p className="text-xs text-zinc-500">
-              {new Date(r.createdAt).toLocaleDateString(locale === "en" ? "en-US" : "he-IL")}
-            </p>
-          </li>
-        ))}
-      </ul>
+
+      {hasReviews && (
+        <ul className="flex w-full max-w-md flex-col gap-4">
+          {reviewRows.map((r, i) => (
+            <li
+              key={i}
+              className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4"
+            >
+              <RatingStars rating={r.rating} size={14} />
+              {/* comment is user-generated content — rendered exactly as authored, never translated */}
+              {r.comment && <p className="text-sm text-foreground">{r.comment}</p>}
+              <p className="text-xs text-muted-foreground">
+                {new Date(r.createdAt).toLocaleDateString(locale === "en" ? "en-US" : "he-IL")}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }

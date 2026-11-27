@@ -1,7 +1,9 @@
 import { eq } from "drizzle-orm";
+import { ChevronRight, IdCard, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { ensureUserRow } from "@/lib/auth/ensure-user";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/schema";
@@ -33,37 +35,55 @@ export default async function AccountPage() {
     .where(eq(users.id, user.id))
     .limit(1);
 
+  const idPhotoTone: BadgeTone = row?.idPhotoUrl ? (row.idVerified ? "success" : "warning") : "neutral";
+  const idPhotoStatus = row?.idPhotoUrl
+    ? row.idVerified
+      ? t("statusVerified")
+      : t("idStatusPending")
+    : t("idStatusNotUploaded");
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      <p className="text-zinc-600 dark:text-zinc-400">{user.email}</p>
-      <ul className="flex w-full max-w-sm flex-col gap-3">
-        <li>
-          <Link
-            href="/onboarding/phone"
-            className="block rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-          >
-            {t("phoneLink", {
-              status: row?.phoneVerified ? t("statusVerified") : t("statusNotVerified"),
-            })}
-          </Link>
-        </li>
-        <li>
-          <Link
-            href="/onboarding/id-photo"
-            className="block rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-          >
-            {t("idPhotoLink", {
-              status: row?.idPhotoUrl
-                ? row.idVerified
-                  ? t("statusVerified")
-                  : t("idStatusPending")
-                : t("idStatusNotUploaded"),
-            })}
-          </Link>
-        </li>
-      </ul>
-      <SignOutButton />
+    <main className="flex flex-1 flex-col items-center justify-center p-6 sm:p-16">
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{user.email}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <h2 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            {t("verificationHeading")}
+          </h2>
+          <div className="flex flex-col divide-y divide-border overflow-hidden rounded-lg border border-border bg-surface shadow-sm">
+            <Link
+              href="/onboarding/phone"
+              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-muted"
+            >
+              <Phone className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+              <span className="flex-1 text-sm font-medium text-foreground">
+                {t("phoneLinkLabel")}
+              </span>
+              <Badge tone={row?.phoneVerified ? "success" : "warning"}>
+                {row?.phoneVerified ? t("statusVerified") : t("statusNotVerified")}
+              </Badge>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" strokeWidth={1.5} />
+            </Link>
+            <Link
+              href="/onboarding/id-photo"
+              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-muted"
+            >
+              <IdCard className="h-4 w-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+              <span className="flex-1 text-sm font-medium text-foreground">
+                {t("idPhotoLinkLabel")}
+              </span>
+              <Badge tone={idPhotoTone}>{idPhotoStatus}</Badge>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180" strokeWidth={1.5} />
+            </Link>
+          </div>
+        </div>
+
+        <SignOutButton />
+      </div>
     </main>
   );
 }

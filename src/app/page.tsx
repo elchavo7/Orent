@@ -1,30 +1,42 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
+import { buttonClassName } from "@/components/ui/button";
 
+// Entry point into the product, not a marketing page (Operate mode) — the
+// two things a first-time visitor needs are "browse" and "list an item";
+// sign-in/sign-up stay reachable here too since the global header carries
+// no account nav of its own.
 export default async function Home() {
   const t = await getTranslations("home");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-16 text-center">
-      <h1 className="text-3xl font-semibold">O Rent</h1>
-      <p className="text-zinc-600 dark:text-zinc-400">{t("tagline")}</p>
-      <div className="flex gap-3">
+    <main className="flex flex-1 flex-col items-center justify-center gap-10 px-6 py-16">
+      <div className="flex max-w-md flex-col items-center gap-2 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight">O Rent</h1>
+        <p className="text-muted-foreground">{t("tagline")}</p>
+      </div>
+
+      <div className="flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:flex-row">
         <Link
           href="/listings"
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
+          className={buttonClassName("primary", "w-full sm:w-auto sm:flex-1")}
         >
           {t("browseListings")}
         </Link>
         <Link
-          href="/sign-in"
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
+          href="/listings/new"
+          className={buttonClassName("secondary", "w-full sm:w-auto sm:flex-1")}
         >
+          {t("listYourItem")}
+        </Link>
+      </div>
+
+      <div className="flex items-center gap-3 text-sm text-muted-foreground">
+        <Link href="/sign-in" className="transition-colors hover:text-foreground hover:underline">
           {t("signIn")}
         </Link>
-        <Link
-          href="/sign-up"
-          className="rounded bg-zinc-900 px-3 py-2 text-white dark:bg-zinc-100 dark:text-zinc-900"
-        >
+        <span aria-hidden="true">·</span>
+        <Link href="/sign-up" className="transition-colors hover:text-foreground hover:underline">
           {t("signUp")}
         </Link>
       </div>

@@ -12,7 +12,7 @@ export async function approveVerification(userId: string) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user || !isAdminEmail(user.email)) {
-    return { ok: false as const, error: "Forbidden" };
+    return { ok: false as const, error: "אין הרשאה" };
   }
 
   const db = getDb();

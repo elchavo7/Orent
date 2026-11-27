@@ -2,14 +2,20 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/input";
 import { resolveDispute } from "./actions";
 
 export function ResolveForm({
   bookingId,
+  rentalFee,
   depositAmount,
+  commissionRateSnapshot,
 }: {
   bookingId: string;
+  rentalFee: string;
   depositAmount: string;
+  commissionRateSnapshot: string | null;
 }) {
   const router = useRouter();
   const [capture, setCapture] = useState("0");
@@ -31,27 +37,44 @@ export function ResolveForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-2 flex items-end gap-2">
-      <label className="flex flex-col text-sm">
-        סכום לתפיסה מהפיקדון (₪, מקסימום {depositAmount})
-        <input
-          type="number"
-          min={0}
-          max={depositAmount}
-          step="0.01"
-          value={capture}
-          onChange={(e) => setCapture(e.target.value)}
-          className="rounded border border-zinc-300 px-2 py-1 dark:border-zinc-700"
-        />
-      </label>
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded bg-zinc-900 px-3 py-2 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-      >
-        אשר החלטה
-      </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-    </form>
+    <div className="flex flex-col gap-3 border-t border-border pt-3">
+      {/* Money context, shown before the admin types a capture amount. */}
+      <div className="grid grid-cols-3 gap-2 rounded-md border border-border bg-surface-muted p-3 text-center text-sm">
+        <div className="flex flex-col gap-0.5">
+          <span className="text-xs text-muted-foreground">דמי השכרה</span>
+          <span className="tabular-nums font-medium text-foreground">₪{rentalFee}</span>
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <span className="text-xs text-muted-foreground">פיקדון (מקסימום לתפיסה)</span>
+          <span className="tabular-nums font-medium text-foreground">₪{depositAmount}</span>
+        </div>
+        <div className="flex flex-col gap-0.5">
+          <span className="text-xs text-muted-foreground">עמלת פלטפורמה</span>
+          <span className="tabular-nums font-medium text-foreground">
+            {commissionRateSnapshot !== null ? `${commissionRateSnapshot}%` : "—"}
+          </span>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`capture-${bookingId}`}>סכום לתפיסה מהפיקדון (₪)</Label>
+          <Input
+            id={`capture-${bookingId}`}
+            type="number"
+            min={0}
+            max={depositAmount}
+            step="0.01"
+            value={capture}
+            onChange={(e) => setCapture(e.target.value)}
+            className="w-36"
+          />
+        </div>
+        <Button type="submit" disabled={loading}>
+          {loading ? "שומר…" : "אשר החלטה"}
+        </Button>
+      </form>
+      {error && <p className="text-sm text-danger">{error}</p>}
+    </div>
   );
 }

@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Input, Label } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
 import { confirmPhoneVerified } from "./actions";
 
@@ -63,51 +65,47 @@ export function PhoneVerifyForm() {
 
   if (stage === "enter-phone") {
     return (
-      <form
-        onSubmit={sendCode}
-        className="flex w-full max-w-sm flex-col gap-3"
-      >
-        <input
-          type="tel"
-          required
-          placeholder="+972501234567"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-        >
-          {t("sendCode")}
-        </button>
+      <form onSubmit={sendCode} className="flex w-full flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="phone-number">{t("phoneLabel")}</Label>
+          <Input
+            id="phone-number"
+            type="tel"
+            autoComplete="tel"
+            required
+            placeholder={t("phonePlaceholder")}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+        </div>
+        <FieldError>{error}</FieldError>
+        <Button type="submit" disabled={loading}>
+          {loading ? t("sendCodePending") : t("sendCode")}
+        </Button>
       </form>
     );
   }
 
   return (
-    <form onSubmit={verifyCode} className="flex w-full max-w-sm flex-col gap-3">
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+    <form onSubmit={verifyCode} className="flex w-full flex-col gap-4">
+      <p className="text-sm text-muted-foreground">
         {t("codeSentTo", { phone })}
       </p>
-      <input
-        type="text"
-        required
-        placeholder={t("codePlaceholder")}
-        value={token}
-        onChange={(e) => setToken(e.target.value)}
-        className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-      />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-      >
-        {t("verify")}
-      </button>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="phone-code">{t("codeLabel")}</Label>
+        <Input
+          id="phone-code"
+          type="text"
+          autoComplete="one-time-code"
+          required
+          value={token}
+          onChange={(e) => setToken(e.target.value)}
+        />
+      </div>
+      <FieldError>{error}</FieldError>
+      <Button type="submit" disabled={loading}>
+        {loading ? t("verifyPending") : t("verify")}
+      </Button>
     </form>
   );
 }

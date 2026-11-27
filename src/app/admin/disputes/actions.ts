@@ -12,7 +12,7 @@ export async function resolveDispute(bookingId: string, captureAmountCents: numb
     data: { user },
   } = await supabase.auth.getUser();
   if (!user || !isAdminEmail(user.email)) {
-    return { ok: false, error: "Forbidden" };
+    return { ok: false, error: "אין הרשאה" };
   }
   return resolveDisputeCore(bookingId, user.id, captureAmountCents);
 }

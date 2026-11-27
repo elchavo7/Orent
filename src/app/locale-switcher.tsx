@@ -15,12 +15,16 @@ export function LocaleSwitcher({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="flex gap-2 text-sm">
+    <div className="flex items-center gap-0.5 rounded-full border border-border bg-surface-muted p-0.5 text-sm">
       <button
         onClick={() => setLocale("he")}
         disabled={locale === "he"}
         aria-current={locale === "he"}
-        className="underline disabled:no-underline disabled:opacity-50"
+        className={
+          locale === "he"
+            ? "rounded-full bg-surface px-3 py-1 font-medium text-foreground shadow-sm"
+            : "rounded-full px-3 py-1 text-muted-foreground transition-colors hover:text-foreground"
+        }
       >
         עברית
       </button>
@@ -28,7 +32,11 @@ export function LocaleSwitcher({ locale }: { locale: Locale }) {
         onClick={() => setLocale("en")}
         disabled={locale === "en"}
         aria-current={locale === "en"}
-        className="underline disabled:no-underline disabled:opacity-50"
+        className={
+          locale === "en"
+            ? "rounded-full bg-surface px-3 py-1 font-medium text-foreground shadow-sm"
+            : "rounded-full px-3 py-1 text-muted-foreground transition-colors hover:text-foreground"
+        }
       >
         English
       </button>

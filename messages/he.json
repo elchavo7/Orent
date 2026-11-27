@@ -7,30 +7,34 @@
     }
   },
   "home": {
-    "tagline": "פלטפורמת שכירות — בבנייה",
+    "tagline": "השכירו פריטים מאנשים בסביבתכם, או פרסמו פריט משלכם להשכרה.",
     "browseListings": "עיון במודעות",
+    "listYourItem": "פרסום פריט להשכרה",
     "signIn": "כניסה",
     "signUp": "הרשמה"
   },
   "auth": {
-    "emailPlaceholder": "אימייל",
-    "passwordPlaceholder": "סיסמה",
+    "emailLabel": "אימייל",
+    "passwordLabel": "סיסמה",
     "googleButton": "המשך עם Google",
     "signIn": {
       "title": "כניסה",
-      "submit": "כניסה"
+      "submit": "כניסה",
+      "submitPending": "מתבצעת כניסה…"
     },
     "signUp": {
       "title": "הרשמה",
       "submit": "הרשמה",
+      "submitPending": "נרשם/ת…",
       "consent": "בהרשמה אני מסכים/ה ל<terms>תנאי השימוש</terms> ול<agreement>הסכם ההשכרה</agreement>.",
       "confirmEmailNotice": "נשלח מייל אישור — יש לאשר את הכתובת כדי להמשיך."
     }
   },
   "account": {
     "title": "החשבון שלי",
-    "phoneLink": "אימות טלפון — {status}",
-    "idPhotoLink": "תעודת זהות — {status}",
+    "verificationHeading": "אימות",
+    "phoneLinkLabel": "אימות טלפון",
+    "idPhotoLinkLabel": "תעודת זהות",
     "statusVerified": "מאומת",
     "statusNotVerified": "לא מאומת",
     "idStatusPending": "בבדיקה",
@@ -40,10 +44,14 @@
   "onboardingPhone": {
     "title": "אימות מספר טלפון",
     "verifiedMessage": "הטלפון {phone} מאומת.",
+    "phoneLabel": "מספר טלפון",
+    "phonePlaceholder": "+972501234567",
     "sendCode": "שלח קוד",
+    "sendCodePending": "שולח קוד…",
     "codeSentTo": "קוד נשלח ל-{phone}",
-    "codePlaceholder": "קוד אימות",
+    "codeLabel": "קוד אימות",
     "verify": "אימות",
+    "verifyPending": "מאמת…",
     "errors": {
       "noVerifiedPhone": "לא נמצא מספר טלפון מאומת בסשן"
     }
@@ -51,9 +59,11 @@
   "onboardingIdPhoto": {
     "title": "תעודת זהות",
     "alt": "תעודת זהות",
+    "fileLabel": "תמונת תעודת זהות",
     "verified": "מאומת",
     "pendingReview": "ממתין לאישור מנהל",
     "upload": "העלאה",
+    "uploadPending": "מעלה…",
     "errors": {
       "reauth": "יש להתחבר מחדש",
       "notSignedIn": "לא מחובר",
@@ -63,19 +73,23 @@
   "listingsBrowse": {
     "title": "מודעות",
     "filters": {
+      "category": "קטגוריה",
       "allCategories": "כל הקטגוריות",
       "area": "אזור",
       "priceMin": "מחיר מינימלי",
       "priceMax": "מחיר מקסימלי",
+      "startDate": "מתאריך",
+      "endDate": "עד תאריך",
       "availabilityTitle": "זמינות — בקרוב: עדיין אין הזמנות שחופפות לבדוק מולן",
       "submit": "סינון"
     },
     "availabilityNote": "סינון לפי תאריכים אינו פעיל עדיין — בדיקת זמינות מול הזמנות קיימות תתאפשר בשלב הבא.",
     "empty": "לא נמצאו מודעות.",
+    "emptyHint": "נסו להרחיב את טווח החיפוש או לבחור קטגוריה, אזור או מחיר אחרים.",
     "perDay": "/ יום"
   },
   "listingsDetail": {
-    "ownerRating": "{rating} ★ ({count} חוות דעת) · בעל הנכס",
+    "ownerRating": "{rating} ({count} חוות דעת) · בעל הנכס",
     "ownerNoReviews": "בעל הנכס · אין עדיין חוות דעת",
     "priceLine": "₪{price} / יום · מינימום {days} ימים",
     "deposit": "פיקדון: ₪{amount}",
@@ -84,6 +98,7 @@
     "verifyPhonePrompt": "יש לאמת מספר טלפון לפני הזמנה"
   },
   "bookingRequest": {
+    "heading": "בקשת הזמנה",
     "startDateLabel": "מתאריך",
     "endDateLabel": "עד תאריך",
     "submit": "שלח בקשת הזמנה",
@@ -98,6 +113,10 @@
   },
   "listingsNew": {
     "title": "מודעה חדשה",
+    "sections": {
+      "details": "פרטי המודעה",
+      "categoryFields": "פרטי קטגוריה"
+    },
     "fields": {
       "title": "כותרת",
       "description": "תיאור",
@@ -137,17 +156,20 @@
     },
     "renterSection": {
       "title": "הזמנות שביקשתי",
-      "empty": "אין הזמנות."
+      "empty": "אין הזמנות עדיין.",
+      "browseCta": "עיינו במודעות"
     },
     "lessorSection": {
       "title": "בקשות למודעות שלי",
-      "empty": "אין בקשות."
+      "empty": "אין בקשות עדיין."
     },
     "feeDepositLine": "דמי השכרה: ₪{fee} · פיקדון: ₪{deposit}",
     "waitingPickupOther": "מחכים לאישור האיסוף מהצד השני.",
     "waitingReturnOther": "מחכים לאישור ההחזרה מהצד השני.",
     "alreadyReviewed": "שלחת חוות דעת על הזמנה זו.",
     "lessorCancelledCount": "ביטלת {count} הזמנות כבעל נכס.",
+    "photoLabel": "תמונה (אופציונלי)",
+    "photoSelected": "תמונה נבחרה: {name}",
   "coordination": {
     "title": "פרטי תיאום מסירה",
     "phone": "טלפון של {party}: {phone}",
@@ -163,6 +185,8 @@
     "confirmPickup": "אשר איסוף",
     "confirmReturn": "אשר החזרה",
     "damageClaim": {
+      "photoLabel": "תמונת הנזק",
+      "notesLabel": "פרטי הנזק",
       "notesPlaceholder": "תיאור הנזק",
       "submit": "דווח על נזק",
       "errors": {
@@ -174,6 +198,9 @@
       "prompt": "פרטים נוספים על האיחור (אופציונלי):"
     },
     "review": {
+      "ratingLabel": "דירוג",
+      "starLabel": "{n} מתוך 5 כוכבים",
+      "commentLabel": "תגובה",
       "commentPlaceholder": "תגובה (לא חובה)",
       "submit": "שלח חוות דעת",
       "errors": {
@@ -198,11 +225,12 @@
     "profile": {
       "title": "דירוג משתמש",
       "noReviews": "אין עדיין חוות דעת.",
-      "ratingCount": "{rating} ★ ({count} חוות דעת)"
+      "reviewCount": "{count} חוות דעת"
     }
   },
   "legal": {
     "nav": {
+      "ariaLabel": "ניווט בין מסמכים משפטיים",
       "terms": "תנאי שימוש",
       "rentalAgreement": "הסכם השכרה"
     },

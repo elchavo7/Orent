@@ -1,4 +1,5 @@
 import { and, eq, isNotNull } from "drizzle-orm";
+import { Badge } from "@/components/ui/badge";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
@@ -30,30 +31,52 @@ export default async function AdminVerificationsPage() {
   );
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">בקשות אימות תעודת זהות</h1>
-      {withUrls.length === 0 && <p>אין בקשות בהמתנה.</p>}
-      <ul className="flex w-full max-w-md flex-col gap-4">
-        {withUrls.map((u) => (
-          <li
-            key={u.id}
-            className="flex flex-col items-center gap-3 rounded border border-zinc-300 p-4 dark:border-zinc-700"
-          >
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              {u.phone ?? "—"}
+    <main className="flex flex-1 flex-col gap-6 p-6 md:p-10">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <h1 className="text-2xl font-semibold">בקשות אימות תעודת זהות</h1>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">
+            ממתינות לאימות {withUrls.length > 0 && `(${withUrls.length})`}
+          </h2>
+          {withUrls.length === 0 ? (
+            <p className="rounded-md border border-border bg-surface p-4 text-sm text-muted-foreground">
+              אין בקשות בהמתנה.
             </p>
-            {u.signedUrl && (
-              // eslint-disable-next-line @next/next/no-img-element -- signed URL, not an optimizable static asset
-              <img
-                src={u.signedUrl}
-                alt="תעודת זהות"
-                className="max-w-xs rounded border"
-              />
-            )}
-            <ApproveButton userId={u.id} />
-          </li>
-        ))}
-      </ul>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {withUrls.map((u) => (
+                <li
+                  key={u.id}
+                  className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                    {u.signedUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- signed URL, not an optimizable static asset
+                      <img
+                        src={u.signedUrl}
+                        alt="תעודת זהות"
+                        width={160}
+                        height={96}
+                        className="h-24 w-40 rounded-md border border-border bg-surface-muted object-cover"
+                      />
+                    ) : (
+                      <div className="h-24 w-40 rounded-md border border-border bg-surface-muted" />
+                    )}
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium tabular-nums text-foreground">
+                        {u.phone ?? "—"}
+                      </span>
+                      <Badge tone="warning">ממתין לאימות</Badge>
+                    </div>
+                  </div>
+                  <ApproveButton userId={u.id} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
     </main>
   );
 }

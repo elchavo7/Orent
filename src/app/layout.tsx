@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Rubik } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import Link from "next/link";
 import { LocaleSwitcher } from "./locale-switcher";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Rubik: one family for the whole UI (Operate mode — headings, labels,
+// buttons, body, data all share it). Chosen for genuine Hebrew + Latin
+// support, since Hebrew/RTL is the default locale, not an afterthought.
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["latin", "hebrew"],
 });
 
 export const metadata: Metadata = {
@@ -31,12 +29,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       dir={locale === "he" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${rubik.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <NextIntlClientProvider>
-          <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-2 dark:border-zinc-800">
-            <Link href="/" className="font-semibold">
+          <header className="flex items-center justify-between border-b border-border px-5 py-3">
+            <Link href="/" className="text-lg font-semibold tracking-tight text-foreground">
               O Rent
             </Link>
             <LocaleSwitcher locale={locale === "he" ? "he" : "en"} />

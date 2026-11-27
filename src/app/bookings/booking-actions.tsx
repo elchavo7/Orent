@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/input";
 import { approveBooking, rejectBooking } from "./actions";
 
 export function BookingActions({ bookingId }: { bookingId: string }) {
@@ -24,24 +26,16 @@ export function BookingActions({ bookingId }: { bookingId: string }) {
   }
 
   return (
-    <div className="mt-2 flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <div className="flex gap-2">
-        <button
-          onClick={() => handle("approve")}
-          disabled={loading !== null}
-          className="rounded bg-zinc-900 px-3 py-2 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-        >
+        <Button variant="primary" onClick={() => handle("approve")} disabled={loading !== null}>
           {t("approve")}
-        </button>
-        <button
-          onClick={() => handle("reject")}
-          disabled={loading !== null}
-          className="rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700"
-        >
+        </Button>
+        <Button variant="secondary" onClick={() => handle("reject")} disabled={loading !== null}>
           {t("reject")}
-        </button>
+        </Button>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <FieldError>{error}</FieldError>
     </div>
   );
 }

@@ -16,7 +16,7 @@ async function requireAdmin() {
 }
 
 export async function approveListing(listingId: string) {
-  if (!(await requireAdmin())) return { ok: false as const, error: "Forbidden" };
+  if (!(await requireAdmin())) return { ok: false as const, error: "אין הרשאה" };
 
   const db = getDb();
   await db.update(listings).set({ status: "published" }).where(eq(listings.id, listingId));

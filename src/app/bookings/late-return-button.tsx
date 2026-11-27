@@ -1,8 +1,11 @@
 "use client";
 
+import { Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/input";
 import { flagLateReturn } from "./actions";
 
 export function LateReturnButton({ bookingId }: { bookingId: string }) {
@@ -26,15 +29,12 @@ export function LateReturnButton({ bookingId }: { bookingId: string }) {
   }
 
   return (
-    <div className="mt-2 flex flex-col gap-2">
-      <button
-        onClick={handle}
-        disabled={loading}
-        className="rounded border border-amber-400 px-3 py-2 text-sm text-amber-700 disabled:opacity-50 dark:border-amber-600 dark:text-amber-400"
-      >
+    <div className="flex flex-col gap-2">
+      <Button variant="warning" onClick={handle} disabled={loading}>
+        <Clock size={14} strokeWidth={1.5} />
         {t("button")}
-      </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      </Button>
+      <FieldError>{error}</FieldError>
     </div>
   );
 }

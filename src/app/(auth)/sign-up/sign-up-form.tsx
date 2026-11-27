@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Input, Label } from "@/components/ui/input";
 import { ensureUserRow } from "@/lib/auth/ensure-user";
 import { createClient } from "@/lib/supabase/client";
 
@@ -52,41 +54,40 @@ export function SignUpForm() {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-4">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <input
-          type="email"
-          required
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-        <input
-          type="password"
-          required
-          minLength={6}
-          placeholder={t("passwordPlaceholder")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-        />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        {notice && <p className="text-sm text-green-700">{notice}</p>}
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-        >
-          {t("signUp.submit")}
-        </button>
+    <div className="flex w-full flex-col gap-5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="signup-email">{t("emailLabel")}</Label>
+          <Input
+            id="signup-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="signup-password">{t("passwordLabel")}</Label>
+          <Input
+            id="signup-password"
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={6}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+        <FieldError>{error}</FieldError>
+        {notice && <p className="text-sm text-success">{notice}</p>}
+        <Button type="submit" disabled={loading}>
+          {loading ? t("signUp.submitPending") : t("signUp.submit")}
+        </Button>
       </form>
-      <button
-        onClick={handleGoogle}
-        className="rounded border border-zinc-300 px-3 py-2 dark:border-zinc-700"
-      >
+      <Button variant="secondary" onClick={handleGoogle}>
         {t("googleButton")}
-      </button>
+      </Button>
     </div>
   );
 }

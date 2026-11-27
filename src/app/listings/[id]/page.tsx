@@ -1,12 +1,23 @@
 import { avg, count, eq, sql } from "drizzle-orm";
+import { ImageOff, ShieldAlert } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { requirePhoneVerified } from "@/lib/auth/guards";
+import { buttonClassName } from "@/components/ui/button";
+import { RatingStars } from "@/components/ui/rating-stars";
 import { getDb } from "@/lib/db";
 import { categories, listings, reviews } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
 import { RequestBookingForm } from "./request-booking-form";
+
+// Drops trailing ".00" for whole numbers but keeps cents otherwise, so ₪
+// amounts read consistently with the browse grid.
+function formatPrice(value: string | number): string {
+  const n = typeof value === "string" ? Number(value) : value;
+  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+}
 
 // Public listing detail. Critical: the select below must never include
 // listings.locationExact — that column is private until a booking is
@@ -68,61 +79,96 @@ export default async function ListingDetailPage({
 
   const fields = (listing.schemaDefinition as { fields: { key: string; label: string }[] }).fields;
   const attributes = listing.attributes as Record<string, string | number | boolean>;
+  const visibleFields = fields.filter((f) => attributes[f.key] !== undefined);
 
   return (
     <main className="flex flex-1 flex-col items-center gap-4 p-16">
       {/* title/description are user-generated content — rendered exactly as authored, never translated */}
       <h1 className="text-2xl font-semibold">{listing.title}</h1>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="text-sm text-muted-foreground">
         {categoryName} · {listing.locationArea}
       </p>
-      <Link href={`/users/${listing.ownerId}`} className="text-sm underline">
-        {ownerRating.total > 0
-          ? t("ownerRating", { rating: Number(ownerRating.average).toFixed(1), count: ownerRating.total })
-          : t("ownerNoReviews")}
+      <Link
+        href={`/users/${listing.ownerId}`}
+        className="flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline"
+      >
+        {ownerRating.total > 0 ? (
+          <>
+            <RatingStars rating={Number(ownerRating.average)} size={14} />
+            <span>
+              {t("ownerRating", { rating: Number(ownerRating.average).toFixed(1), count: ownerRating.total })}
+            </span>
+          </>
+        ) : (
+          <span>{t("ownerNoReviews")}</span>
+        )}
       </Link>
-      {listing.photos.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+
+      {listing.photos.length > 0 ? (
+        <div className="flex w-full max-w-md flex-wrap gap-2">
           {listing.photos.map((url) => (
             // eslint-disable-next-line @next/next/no-img-element -- public storage URL
-            <img key={url} src={url} alt="" className="h-48 w-48 rounded object-cover" />
+            <img
+              key={url}
+              src={url}
+              alt=""
+              className="h-48 w-48 rounded-md border border-border object-cover"
+            />
           ))}
         </div>
+      ) : (
+        <div className="flex h-48 w-48 items-center justify-center rounded-md border border-border bg-surface-muted">
+          <ImageOff className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
+        </div>
       )}
-      <p className="max-w-md whitespace-pre-wrap">{listing.description}</p>
-      <p>{t("priceLine", { price: listing.pricePerDay, days: listing.minRentalDays })}</p>
-      {Number(listing.depositAmount) > 0 && (
-        <p>{t("deposit", { amount: listing.depositAmount })}</p>
-      )}
+
+      <p className="max-w-md whitespace-pre-wrap text-foreground">{listing.description}</p>
+
+      <div className="flex w-full max-w-md flex-col gap-1">
+        <p className="text-lg font-semibold tabular-nums text-foreground">
+          {t("priceLine", { price: formatPrice(listing.pricePerDay), days: listing.minRentalDays })}
+        </p>
+        {Number(listing.depositAmount) > 0 && (
+          <p className="text-sm tabular-nums text-muted-foreground">
+            {t("deposit", { amount: formatPrice(listing.depositAmount) })}
+          </p>
+        )}
+      </div>
 
       {/* field labels are category-schema chrome authored in Hebrew at seed time (see CLAUDE.md
           Phase 1) — left as-authored, not run through the message catalog; attribute VALUES are
           whatever the listing owner entered and must never be treated as translatable either. */}
-      <ul className="flex w-full max-w-md flex-col gap-1 text-sm">
-        {fields
-          .filter((f) => attributes[f.key] !== undefined)
-          .map((f) => (
-            <li key={f.key}>
-              {f.label}: {String(attributes[f.key])}
-            </li>
+      {visibleFields.length > 0 && (
+        <dl className="grid w-full max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border border-border bg-surface p-4 text-sm">
+          {visibleFields.map((f) => (
+            <Fragment key={f.key}>
+              <dt className="text-muted-foreground">{f.label}</dt>
+              <dd className="font-medium text-foreground">{String(attributes[f.key])}</dd>
+            </Fragment>
           ))}
-      </ul>
+        </dl>
+      )}
 
       {listing.status !== "published" ? null : !user ? (
-        <Link
-          href="/sign-in"
-          className="rounded bg-zinc-900 px-3 py-2 text-white dark:bg-zinc-100 dark:text-zinc-900"
-        >
+        <Link href="/sign-in" className={buttonClassName("primary", "w-full max-w-md")}>
           {t("signInToBook")}
         </Link>
       ) : listing.ownerId === user.id ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("ownListing")}</p>
+        <p className="w-full max-w-md rounded-md border border-border bg-surface-muted px-4 py-3 text-sm text-muted-foreground">
+          {t("ownListing")}
+        </p>
       ) : !phoneVerified ? (
-        <Link href="/onboarding/phone" className="underline">
+        <Link
+          href="/onboarding/phone"
+          className="flex w-full max-w-md items-center gap-2 rounded-md border border-warning/30 bg-warning-muted px-4 py-3 text-sm font-medium text-warning transition-colors hover:bg-warning/20"
+        >
+          <ShieldAlert className="h-4 w-4 shrink-0" strokeWidth={1.5} />
           {t("verifyPhonePrompt")}
         </Link>
       ) : (
-        <RequestBookingForm listingId={listing.id} />
+        <div className="w-full max-w-md rounded-lg border border-border bg-surface p-4">
+          <RequestBookingForm listingId={listing.id} />
+        </div>
       )}
     </main>
   );

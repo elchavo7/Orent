@@ -1,8 +1,11 @@
 "use client";
 
+import { Paperclip } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Label, Textarea } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
 import { fileDamageClaim } from "./actions";
 
@@ -12,6 +15,8 @@ export function DamageClaimForm({ bookingId }: { bookingId: string }) {
   const t = useTranslations("bookings");
   const tCommon = useTranslations("common.errors");
   const router = useRouter();
+  const photoInputId = useId();
+  const notesId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
@@ -56,28 +61,38 @@ export function DamageClaimForm({ bookingId }: { bookingId: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-2">
-      <input
-        type="file"
-        accept="image/*"
-        required
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
-      <textarea
-        required
-        placeholder={t("damageClaim.notesPlaceholder")}
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        className="rounded border border-zinc-300 px-2 py-1 text-sm dark:border-zinc-700"
-      />
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded border border-red-300 px-3 py-2 text-sm text-red-700 disabled:opacity-50 dark:border-red-700 dark:text-red-400"
-      >
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={photoInputId}>{t("damageClaim.photoLabel")}</Label>
+        <input
+          id={photoInputId}
+          type="file"
+          accept="image/*"
+          required
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground hover:file:bg-surface-muted"
+        />
+        {file && (
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Paperclip size={12} strokeWidth={1.5} className="shrink-0" />
+            {t("photoSelected", { name: file.name })}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={notesId}>{t("damageClaim.notesLabel")}</Label>
+        <Textarea
+          id={notesId}
+          required
+          placeholder={t("damageClaim.notesPlaceholder")}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+        />
+      </div>
+      <Button type="submit" variant="danger" disabled={loading} className="self-start">
         {t("damageClaim.submit")}
-      </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      </Button>
+      <FieldError>{error}</FieldError>
     </form>
   );
 }

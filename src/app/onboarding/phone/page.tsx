@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
@@ -23,13 +24,22 @@ export default async function PhoneVerificationPage() {
   const t = await getTranslations("onboardingPhone");
 
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      {row?.phoneVerified ? (
-        <p>{t("verifiedMessage", { phone: row.phone ?? "" })}</p>
-      ) : (
-        <PhoneVerifyForm />
-      )}
+    <main className="flex flex-1 flex-col items-center justify-center p-6 sm:p-16">
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
+        {row?.phoneVerified ? (
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-6 shadow-sm">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-success" strokeWidth={1.5} />
+            <p className="text-sm text-foreground">
+              {t("verifiedMessage", { phone: row.phone ?? "" })}
+            </p>
+          </div>
+        ) : (
+          <div className="rounded-lg border border-border bg-surface p-6 shadow-sm">
+            <PhoneVerifyForm />
+          </div>
+        )}
+      </div>
     </main>
   );
 }

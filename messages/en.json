@@ -7,30 +7,34 @@
     }
   },
   "home": {
-    "tagline": "Rental platform — under construction",
+    "tagline": "Rent items from people near you, or list your own to rent out.",
     "browseListings": "Browse Listings",
+    "listYourItem": "List Your Item",
     "signIn": "Sign In",
     "signUp": "Sign Up"
   },
   "auth": {
-    "emailPlaceholder": "Email",
-    "passwordPlaceholder": "Password",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
     "googleButton": "Continue with Google",
     "signIn": {
       "title": "Sign In",
-      "submit": "Sign In"
+      "submit": "Sign In",
+      "submitPending": "Signing in…"
     },
     "signUp": {
       "title": "Sign Up",
       "submit": "Sign Up",
+      "submitPending": "Signing up…",
       "consent": "By signing up, I agree to the <terms>Terms of Service</terms> and the <agreement>Rental Agreement</agreement>.",
       "confirmEmailNotice": "A confirmation email has been sent — please confirm your address to continue."
     }
   },
   "account": {
     "title": "My Account",
-    "phoneLink": "Phone verification — {status}",
-    "idPhotoLink": "ID photo — {status}",
+    "verificationHeading": "Verification",
+    "phoneLinkLabel": "Phone verification",
+    "idPhotoLinkLabel": "ID photo",
     "statusVerified": "Verified",
     "statusNotVerified": "Not verified",
     "idStatusPending": "Under review",
@@ -40,10 +44,14 @@
   "onboardingPhone": {
     "title": "Phone Verification",
     "verifiedMessage": "Phone {phone} is verified.",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+972501234567",
     "sendCode": "Send Code",
+    "sendCodePending": "Sending code…",
     "codeSentTo": "Code sent to {phone}",
-    "codePlaceholder": "Verification code",
+    "codeLabel": "Verification code",
     "verify": "Verify",
+    "verifyPending": "Verifying…",
     "errors": {
       "noVerifiedPhone": "No verified phone found in session"
     }
@@ -51,9 +59,11 @@
   "onboardingIdPhoto": {
     "title": "ID Photo",
     "alt": "ID photo",
+    "fileLabel": "ID photo file",
     "verified": "Verified",
     "pendingReview": "Pending admin review",
     "upload": "Upload",
+    "uploadPending": "Uploading…",
     "errors": {
       "reauth": "Please sign in again",
       "notSignedIn": "Not signed in",
@@ -63,19 +73,23 @@
   "listingsBrowse": {
     "title": "Listings",
     "filters": {
+      "category": "Category",
       "allCategories": "All Categories",
       "area": "Area",
       "priceMin": "Min Price",
       "priceMax": "Max Price",
+      "startDate": "From date",
+      "endDate": "To date",
       "availabilityTitle": "Availability — coming soon: no overlapping bookings to check against yet",
       "submit": "Filter"
     },
     "availabilityNote": "Date filtering isn't active yet — availability checks against existing bookings will be enabled in a later phase.",
     "empty": "No listings found.",
+    "emptyHint": "Try widening your search, or choosing a different category, area, or price.",
     "perDay": "/ day"
   },
   "listingsDetail": {
-    "ownerRating": "{rating} ★ ({count} reviews) · Owner",
+    "ownerRating": "{rating} ({count} reviews) · Owner",
     "ownerNoReviews": "Owner · No reviews yet",
     "priceLine": "₪{price} / day · minimum {days} days",
     "deposit": "Deposit: ₪{amount}",
@@ -84,6 +98,7 @@
     "verifyPhonePrompt": "Verify your phone number before booking"
   },
   "bookingRequest": {
+    "heading": "Request a booking",
     "startDateLabel": "From date",
     "endDateLabel": "To date",
     "submit": "Send booking request",
@@ -98,6 +113,10 @@
   },
   "listingsNew": {
     "title": "New Listing",
+    "sections": {
+      "details": "Listing details",
+      "categoryFields": "Category details"
+    },
     "fields": {
       "title": "Title",
       "description": "Description",
@@ -137,17 +156,20 @@
     },
     "renterSection": {
       "title": "My booking requests",
-      "empty": "No bookings."
+      "empty": "No bookings yet.",
+      "browseCta": "Browse listings"
     },
     "lessorSection": {
       "title": "Requests for my listings",
-      "empty": "No requests."
+      "empty": "No requests yet."
     },
     "feeDepositLine": "Rental fee: ₪{fee} · Deposit: ₪{deposit}",
     "waitingPickupOther": "Waiting for the other party to confirm pickup.",
     "waitingReturnOther": "Waiting for the other party to confirm return.",
     "alreadyReviewed": "You've submitted a review for this booking.",
     "lessorCancelledCount": "You've cancelled {count} bookings as an owner.",
+    "photoLabel": "Photo (optional)",
+    "photoSelected": "Selected: {name}",
   "coordination": {
     "title": "Pickup coordination details",
     "phone": "{party}'s phone: {phone}",
@@ -163,6 +185,8 @@
     "confirmPickup": "Confirm pickup",
     "confirmReturn": "Confirm return",
     "damageClaim": {
+      "photoLabel": "Damage photo",
+      "notesLabel": "Damage details",
       "notesPlaceholder": "Damage description",
       "submit": "Report damage",
       "errors": {
@@ -174,6 +198,9 @@
       "prompt": "Additional details about the delay (optional):"
     },
     "review": {
+      "ratingLabel": "Rating",
+      "starLabel": "{n} out of 5 stars",
+      "commentLabel": "Comment",
       "commentPlaceholder": "Comment (optional)",
       "submit": "Submit review",
       "errors": {
@@ -198,11 +225,12 @@
     "profile": {
       "title": "User Rating",
       "noReviews": "No reviews yet.",
-      "ratingCount": "{rating} ★ ({count} reviews)"
+      "reviewCount": "{count} reviews"
     }
   },
   "legal": {
     "nav": {
+      "ariaLabel": "Legal pages",
       "terms": "Terms of Service",
       "rentalAgreement": "Rental Agreement"
     },

@@ -1,8 +1,11 @@
 "use client";
 
+import { Paperclip } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Label } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
 import { confirmPickup, confirmReturn } from "./actions";
 
@@ -19,6 +22,7 @@ export function ConfirmEventForm({
   const t = useTranslations("bookings");
   const tCommon = useTranslations("common.errors");
   const router = useRouter();
+  const photoInputId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -64,20 +68,27 @@ export function ConfirmEventForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-2 flex flex-col gap-2">
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded bg-zinc-900 px-3 py-2 text-sm text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-      >
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={photoInputId}>{t("photoLabel")}</Label>
+        <input
+          id={photoInputId}
+          type="file"
+          accept="image/*"
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground hover:file:bg-surface-muted"
+        />
+        {file && (
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Paperclip size={12} strokeWidth={1.5} className="shrink-0" />
+            {t("photoSelected", { name: file.name })}
+          </p>
+        )}
+      </div>
+      <Button type="submit" variant="primary" disabled={loading} className="self-start">
         {kind === "pickup" ? t("confirmPickup") : t("confirmReturn")}
-      </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      </Button>
+      <FieldError>{error}</FieldError>
     </form>
   );
 }

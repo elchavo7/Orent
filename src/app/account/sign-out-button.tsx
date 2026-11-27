@@ -1,7 +1,9 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 
 export function SignOutButton() {
@@ -16,11 +18,9 @@ export function SignOutButton() {
   }
 
   return (
-    <button
-      onClick={handleClick}
-      className="rounded border border-zinc-300 px-3 py-2 text-sm dark:border-zinc-700"
-    >
+    <Button variant="secondary" onClick={handleClick}>
+      <LogOut className="h-4 w-4" strokeWidth={1.5} />
       {t("signOut")}
-    </button>
+    </Button>
   );
 }

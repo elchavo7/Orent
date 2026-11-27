@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldError, Input, Label } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
 import { saveIdPhotoPath } from "./actions";
 
@@ -51,24 +53,21 @@ export function IdPhotoUploadForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex w-full max-w-sm flex-col gap-3"
-    >
-      <input
-        type="file"
-        accept="image/*"
-        required
-        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-      />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded bg-zinc-900 px-3 py-2 text-white disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
-      >
-        {t("upload")}
-      </button>
+    <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="id-photo-file">{t("fileLabel")}</Label>
+        <Input
+          id="id-photo-file"
+          type="file"
+          accept="image/*"
+          required
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+        />
+      </div>
+      <FieldError>{error}</FieldError>
+      <Button type="submit" disabled={loading}>
+        {loading ? t("uploadPending") : t("upload")}
+      </Button>
     </form>
   );
 }
