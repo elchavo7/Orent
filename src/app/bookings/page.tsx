@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { resolveExpiredClaimWindows } from "@/lib/claim-window";
 import { getDb } from "@/lib/db";
-import { bookingEvents, bookings, listings, reviews } from "@/lib/schema";
+import { bookingEvents, bookings, listings, reviews, users } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
 import { BookingActions } from "./booking-actions";
 import { CancelButton } from "./cancel-button";
@@ -14,6 +14,18 @@ import { LateReturnButton } from "./late-return-button";
 import { ReviewForm } from "./review-form";
 
 const RENTER_CANCELLABLE_STATUSES = new Set(["requested", "confirmed"]);
+
+// Once a booking passes confirmation, both sides need to actually coordinate
+// the handoff — reveal the other party's phone + the listing's exact meeting
+// point only from this point on, never before (location_exact must stay
+// hidden pre-confirmation, per Phase 3/12's privacy requirement).
+const COORDINATION_REVEALED_STATUSES = new Set([
+  "confirmed",
+  "picked_up",
+  "returned",
+  "completed",
+  "disputed",
+]);
 
 // Renter's own requests and requests against the current user's listings,
 // in one page — "your call on UI" per the Phase 4 spec.
@@ -46,16 +58,18 @@ export default async function BookingsPage() {
   };
 
   const asRenter = await db
-    .select(columns)
+    .select({ ...columns, locationExact: listings.locationExact, counterpartPhone: users.phone })
     .from(bookings)
     .innerJoin(listings, eq(bookings.listingId, listings.id))
+    .innerJoin(users, eq(listings.ownerId, users.id))
     .where(eq(bookings.renterId, user.id))
     .orderBy(desc(bookings.createdAt));
 
   const asLessor = await db
-    .select(columns)
+    .select({ ...columns, locationExact: listings.locationExact, counterpartPhone: users.phone })
     .from(bookings)
     .innerJoin(listings, eq(bookings.listingId, listings.id))
+    .innerJoin(users, eq(bookings.renterId, users.id))
     .where(eq(listings.ownerId, user.id))
     .orderBy(desc(bookings.createdAt));
 
@@ -123,6 +137,22 @@ export default async function BookingsPage() {
               <p className="text-sm">
                 {t("feeDepositLine", { fee: b.rentalFee, deposit: b.depositAmount })}
               </p>
+              {COORDINATION_REVEALED_STATUSES.has(b.status) && (
+                <div className="mt-1 rounded bg-zinc-100 p-2 text-sm dark:bg-zinc-800">
+                  <p className="font-medium">{t("coordination.title")}</p>
+                  <p>
+                    {t("coordination.phone", {
+                      party: t("coordination.owner"),
+                      phone: b.counterpartPhone ?? t("coordination.notProvided"),
+                    })}
+                  </p>
+                  <p>
+                    {t("coordination.location", {
+                      location: b.locationExact ?? t("coordination.notProvided"),
+                    })}
+                  </p>
+                </div>
+              )}
               {RENTER_CANCELLABLE_STATUSES.has(b.status) && (
                 <CancelButton bookingId={b.id} role="renter" />
               )}
@@ -175,6 +205,22 @@ export default async function BookingsPage() {
               <p className="text-sm">
                 {t("feeDepositLine", { fee: b.rentalFee, deposit: b.depositAmount })}
               </p>
+              {COORDINATION_REVEALED_STATUSES.has(b.status) && (
+                <div className="mt-1 rounded bg-zinc-100 p-2 text-sm dark:bg-zinc-800">
+                  <p className="font-medium">{t("coordination.title")}</p>
+                  <p>
+                    {t("coordination.phone", {
+                      party: t("coordination.renter"),
+                      phone: b.counterpartPhone ?? t("coordination.notProvided"),
+                    })}
+                  </p>
+                  <p>
+                    {t("coordination.location", {
+                      location: b.locationExact ?? t("coordination.notProvided"),
+                    })}
+                  </p>
+                </div>
+              )}
               {b.status === "requested" && <BookingActions bookingId={b.id} />}
               {b.status === "confirmed" && <CancelButton bookingId={b.id} role="lessor" />}
               {b.status === "confirmed" &&

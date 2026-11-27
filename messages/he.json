@@ -148,6 +148,14 @@
     "waitingReturnOther": "מחכים לאישור ההחזרה מהצד השני.",
     "alreadyReviewed": "שלחת חוות דעת על הזמנה זו.",
     "lessorCancelledCount": "ביטלת {count} הזמנות כבעל נכס.",
+  "coordination": {
+    "title": "פרטי תיאום מסירה",
+    "phone": "טלפון של {party}: {phone}",
+    "location": "מקום מסירה: {location}",
+    "notProvided": "לא צוין",
+    "renter": "השוכר/ת",
+    "owner": "בעל/ת הנכס"
+  },
     "approve": "אשר",
     "reject": "דחה",
     "cancelConfirm": "לבטל את ההזמנה? הפעולה עשויה לכלול זיכוי וסיום החזקת הפיקדון.",

@@ -148,6 +148,14 @@
     "waitingReturnOther": "Waiting for the other party to confirm return.",
     "alreadyReviewed": "You've submitted a review for this booking.",
     "lessorCancelledCount": "You've cancelled {count} bookings as an owner.",
+  "coordination": {
+    "title": "Pickup coordination details",
+    "phone": "{party}'s phone: {phone}",
+    "location": "Meeting location: {location}",
+    "notProvided": "Not provided",
+    "renter": "Renter",
+    "owner": "Owner"
+  },
     "approve": "Approve",
     "reject": "Reject",
     "cancelConfirm": "Cancel this booking? This may include a refund and ending the deposit hold.",

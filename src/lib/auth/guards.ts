@@ -2,9 +2,8 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/schema";
 
-// Later phases (listing creation, booking requests) call this before
-// allowing the action. Not wired into anything yet — those features don't
-// exist.
+// Called before allowing listing creation (src/app/listings/new) and
+// booking requests (src/app/listings/[id]/booking-actions.ts).
 export async function requirePhoneVerified(userId: string): Promise<boolean> {
   const db = getDb();
   const [row] = await db
