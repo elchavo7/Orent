@@ -1,7 +1,7 @@
 # O Rent — Design system (full)
 
 Direction: an Airbnb-level calm marketplace. White canvas, generous
-whitespace, photography-first listing cards, one confident rose/coral accent,
+whitespace, photography-first listing cards, one confident petrol-blue accent,
 soft rounded geometry, hairline borders, very few shadows (only floating
 things: search pill, sticky booking card, menus, hovered cards). No gradients,
 no glassmorphism, no decorative icons, no emoji.
@@ -47,7 +47,7 @@ exposed to Tailwind via `@theme inline`. Never use raw `zinc-*`/`gray-*`.
 | `border-border` | #dddddd | #333333 | hairlines: cards, dividers |
 | `border-border-subtle` | #ebebeb | #2a2a2a | faintest separators |
 | `border-border-strong` | #8f8f8f (3.2:1) | #6b6b6b | form-control edges, secondary button |
-| `bg-accent` / `text-accent` | **#d7364c** | #ff6b7d | primary CTA, search button, links, active |
+| `bg-accent` / `text-accent` | **#0e6ba8** | #5ab0f0 | primary CTA, search button, links, active |
 | `text-accent-foreground` | #ffffff (4.6:1) | #1a0a0d (7:1) | text on accent |
 | `bg-accent-hover` | #b8263e | #ff8a99 | accent hover; AA text on accent-muted |
 | `bg-accent-muted` | #fff0f2 | #3a1a20 | accent badge fill, selection |

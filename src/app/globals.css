@@ -21,13 +21,13 @@
   --border-subtle: #ebebeb;
   --border-strong: #8f8f8f;
 
-  /* Accent — O Rent rose/coral. Primary CTAs, search button, active state,
-     links. Never decoration. #D7364C: 4.6:1 white-on-accent and
+  /* Accent — O Rent petrol blue. Primary CTAs, search button, active state,
+     links. Never decoration. #0E6BA8: 5.7:1 white-on-accent and
      accent-on-white (AA for body text). */
-  --accent: #d7364c;
+  --accent: #0e6ba8;
   --accent-foreground: #ffffff;
-  --accent-hover: #b8263e; /* also the AA-safe text color on accent-muted (5.6:1) */
-  --accent-muted: #fff0f2;
+  --accent-hover: #0a5487; /* also the AA-safe text color on accent-muted (7:1) */
+  --accent-muted: #e8f2fa;
 
   --success: #1f7a4d;
   --success-muted: #e8f5ee;
@@ -56,11 +56,11 @@
     --border-subtle: #2a2a2a;
     --border-strong: #6b6b6b;
 
-    /* Light rose on dark; text on it is dark (7:1). */
-    --accent: #ff6b7d;
-    --accent-foreground: #1a0a0d;
-    --accent-hover: #ff8a99;
-    --accent-muted: #3a1a20;
+    /* Light petrol blue on dark; text on it is dark (7.5:1). */
+    --accent: #5ab0f0;
+    --accent-foreground: #06192a;
+    --accent-hover: #7cc2f5;
+    --accent-muted: #10263a;
 
     --success: #6fcf9b;
     --success-muted: #16291f;

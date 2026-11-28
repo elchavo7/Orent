@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
+import { Logo } from "@/components/ui/logo";
 import { isAdminEmail } from "@/lib/auth/guards";
 import { getDb } from "@/lib/db";
 import { categories } from "@/lib/schema";
@@ -42,9 +43,10 @@ export async function SiteHeader() {
           <Link
             href="/"
             aria-label={t("home")}
-            className="rounded-md text-[1.375rem] font-bold tracking-tight text-accent transition-colors hover:text-accent-hover"
+            className="group rounded-lg transition-opacity hover:opacity-85"
           >
-            O&nbsp;Rent
+            {/* Mark only on phones (header space is tight), mark + wordmark from sm. */}
+            <Logo wordmarkClassName="hidden sm:inline" />
           </Link>
         </div>
 

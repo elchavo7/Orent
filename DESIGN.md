@@ -1,7 +1,7 @@
 # O Rent — Design system
 
-Airbnb-calm marketplace: white canvas, photo-first cards, one rose/coral accent
-(`#D7364C`), hairline borders, shadows only on floating things. Hebrew/RTL is
+Airbnb-calm marketplace: white canvas, photo-first cards, one petrol-blue accent
+(`#0E6BA8`, petrol blue), hairline borders, shadows only on floating things. Hebrew/RTL is
 the default — logical props (`ms-/pe-/start-/end-`) only. No hardcoded copy:
 components take translated strings as props.
 
