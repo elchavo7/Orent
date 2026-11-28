@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Rubik } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
-import Link from "next/link";
-import { LocaleSwitcher } from "./locale-switcher";
+import { SiteFooter } from "./_components/site-footer";
+import { SiteHeader } from "./_components/site-header";
 import "./globals.css";
 
 // Rubik: one family for the whole UI (Operate mode — headings, labels,
@@ -33,13 +33,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <NextIntlClientProvider>
-          <header className="flex items-center justify-between border-b border-border px-5 py-3">
-            <Link href="/" className="text-lg font-semibold tracking-tight text-foreground">
-              O Rent
-            </Link>
-            <LocaleSwitcher locale={locale === "he" ? "he" : "en"} />
-          </header>
+          <SiteHeader />
           {children}
+          <SiteFooter />
         </NextIntlClientProvider>
       </body>
     </html>

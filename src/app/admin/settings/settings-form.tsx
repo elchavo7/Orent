@@ -1,12 +1,16 @@
 "use client";
 
 import { clsx } from "clsx";
-import { AlertTriangle } from "lucide-react";
+import { CircleCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { Input, Select } from "@/components/ui/input";
 import { updateSettings } from "./actions";
 
 type Props = {
@@ -17,20 +21,31 @@ type Props = {
   paymentMode: string;
 };
 
-// Visual grouping only — same three fields, same validation, same server
-// action as before. Grouped so the admin reads "money/timing" as one
-// decision, the moderation toggle as another, and payment mode (with its
-// stub warning) as a third.
-function FieldGroup({ title, children }: { title: string; children: React.ReactNode }) {
+// Visual grouping only — same fields, same validation, same server action.
+// Grouped so the admin reads "money/timing" as one decision, the moderation
+// toggle as another, and payment mode (with its stub warning) as a third.
+function FieldGroup({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="flex flex-col gap-4 rounded-md border border-border bg-surface p-4">
-      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+    <Card as="section" padding="lg" className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-semibold text-foreground">{title}</h2>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
       {children}
-    </section>
+    </Card>
   );
 }
 
 export function SettingsForm(initial: Props) {
+  const t = useTranslations("admin.settings");
   const router = useRouter();
   const [commissionRate, setCommissionRate] = useState(initial.commissionRate);
   const [cancellationCutoffHours, setCancellationCutoffHours] = useState(
@@ -67,95 +82,110 @@ export function SettingsForm(initial: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex w-full flex-col gap-4">
-      <FieldGroup title="עמלה ותזמונים">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="commissionRate">עמלת פלטפורמה (%)</Label>
+    <form onSubmit={handleSubmit} className="flex w-full max-w-2xl flex-col gap-6">
+      <FieldGroup title={t("groups.money.title")} description={t("groups.money.description")}>
+        <Field label={t("commissionRate")} htmlFor="commissionRate">
           <Input
-            id="commissionRate"
             type="number"
             min={0}
             max={100}
             step="0.01"
+            dir="ltr"
+            className="tabular-nums sm:max-w-48"
             value={commissionRate}
             onChange={(e) => setCommissionRate(e.target.value)}
           />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="cancellationCutoffHours">חלון ביטול (שעות לפני תחילת ההשכרה)</Label>
+        </Field>
+        <Field
+          label={t("cancellationCutoffHours")}
+          htmlFor="cancellationCutoffHours"
+          hint={t("cancellationCutoffHint")}
+        >
           <Input
-            id="cancellationCutoffHours"
             type="number"
             min={0}
+            dir="ltr"
+            className="tabular-nums sm:max-w-48"
             value={cancellationCutoffHours}
             onChange={(e) => setCancellationCutoffHours(e.target.value)}
           />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="claimWindowHours">חלון הגשת תביעת נזק (שעות מההחזרה)</Label>
+        </Field>
+        <Field label={t("claimWindowHours")} htmlFor="claimWindowHours" hint={t("claimWindowHint")}>
           <Input
-            id="claimWindowHours"
             type="number"
             min={0}
+            dir="ltr"
+            className="tabular-nums sm:max-w-48"
             value={claimWindowHours}
             onChange={(e) => setClaimWindowHours(e.target.value)}
           />
-        </div>
+        </Field>
       </FieldGroup>
 
-      <FieldGroup title="מודרציית מודעות">
-        <label className="flex items-center justify-between gap-3">
-          <span className="text-sm text-foreground">אישור מודעות לפני פרסום</span>
-          <span className="relative inline-flex h-6 w-11 shrink-0 items-center">
+      <FieldGroup title={t("groups.moderation.title")}>
+        <label className="flex cursor-pointer items-center justify-between gap-6">
+          <span className="flex flex-col gap-1">
+            <span className="text-base font-medium text-foreground">{t("moderationToggle")}</span>
+            <span className="text-sm text-muted-foreground">{t("moderationHint")}</span>
+          </span>
+          {/* Switch: a real checkbox (sr-only) driving the visual track. */}
+          <span className="relative inline-flex h-8 w-12 shrink-0 items-center">
             <input
               type="checkbox"
+              role="switch"
               checked={listingModerationEnabled}
               onChange={(e) => setListingModerationEnabled(e.target.checked)}
               className="peer sr-only"
             />
-            <span className="h-6 w-11 rounded-full bg-surface-muted transition-colors peer-checked:bg-accent" />
+            <span className="h-8 w-12 rounded-full bg-border-strong transition-colors duration-200 peer-checked:bg-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground" />
             <span
               className={clsx(
-                "absolute top-1 left-1 h-4 w-4 rounded-full bg-surface shadow-sm transition-transform",
-                "peer-checked:translate-x-5 peer-checked:rtl:-translate-x-5",
+                "absolute start-1 top-1 h-6 w-6 rounded-full bg-surface shadow-card transition-transform duration-200 ease-out",
+                "ltr:peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4",
               )}
             />
           </span>
         </label>
       </FieldGroup>
 
-      <FieldGroup title="תשלומים">
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <Label htmlFor="paymentMode">מצב תשלומים</Label>
-            {paymentMode === "live" && <Badge tone="warning">stub</Badge>}
-          </div>
+      <FieldGroup title={t("groups.payments.title")}>
+        <Field
+          label={
+            <span className="inline-flex items-center gap-2">
+              {t("paymentMode")}
+              {paymentMode === "live" && <Badge tone="warning">{t("stubBadge")}</Badge>}
+            </span>
+          }
+          htmlFor="paymentMode"
+        >
           <Select
-            id="paymentMode"
+            className="sm:max-w-72"
             value={paymentMode}
             onChange={(e) => setPaymentMode(e.target.value)}
           >
-            <option value="mock">מדומה (mock)</option>
-            <option value="live">אמיתי (live)</option>
+            <option value="mock">{t("paymentModeMock")}</option>
+            <option value="live">{t("paymentModeLive")}</option>
           </Select>
-        </div>
-        {paymentMode === "live" && (
-          <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning-muted p-3 text-sm text-warning">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <p>
-              מצב תשלומים אמיתי (live) עדיין לא מחובר בפועל ל-Tranzila — המימוש הנוכחי הוא stub, עד
-              לאישור מנגנון התשלום מול הספק.
-            </p>
-          </div>
-        )}
+        </Field>
+        {paymentMode === "live" && <Alert tone="warning">{t("liveWarning")}</Alert>}
       </FieldGroup>
 
-      <div className="flex items-center gap-3">
-        <Button type="submit" disabled={loading}>
-          {loading ? "שומר…" : "שמור"}
+      <div className="sticky bottom-0 -mx-6 flex flex-wrap items-center gap-4 border-t border-border bg-background px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:mx-0 sm:px-0">
+        <Button type="submit" size="lg" disabled={loading}>
+          {t("save")}
         </Button>
-        {saved && <p className="text-sm text-success">נשמר.</p>}
-        {error && <p className="text-sm text-danger">{error}</p>}
+        {loading && <p className="text-sm text-muted-foreground">{t("saving")}</p>}
+        {saved && !loading && (
+          <p role="status" className="flex items-center gap-1.5 text-sm text-success">
+            <CircleCheck size={16} strokeWidth={1.5} aria-hidden />
+            {t("saved")}
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="text-sm text-danger">
+            {error}
+          </p>
+        )}
       </div>
     </form>
   );

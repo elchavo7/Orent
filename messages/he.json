@@ -1,5 +1,10 @@
 {
   "common": {
+    "close": "סגירה",
+    "cancel": "ביטול",
+    "back": "חזרה",
+    "perDay": "/ יום",
+    "loading": "טוען…",
     "errors": {
       "reauth": "יש להתחבר מחדש",
       "bookingNotFound": "הזמנה לא נמצאה",
@@ -7,27 +12,88 @@
     }
   },
   "home": {
+    "heroTitle": "שוכרים כמעט הכול, מאנשים בסביבה",
     "tagline": "השכירו פריטים מאנשים בסביבתכם, או פרסמו פריט משלכם להשכרה.",
-    "browseListings": "עיון במודעות",
-    "listYourItem": "פרסום פריט להשכרה",
+    "categoriesLabel": "קטגוריות",
+    "recentTitle": "נוספו לאחרונה",
+    "showAll": "הצגת הכול",
+    "emptyTitle": "עדיין אין מודעות",
+    "emptyBody": "היו הראשונים לפרסם פריט להשכרה.",
+    "listCtaTitle": "יש לכם פריט שלא בשימוש?",
+    "listCtaBody": "פרסמו אותו להשכרה והרוויחו ממנו בזמן שהוא לא אצלכם.",
+    "listYourItem": "פרסום פריט להשכרה"
+  },
+  "notFound": {
+    "title": "העמוד לא נמצא",
+    "body": "ייתכן שהקישור שגוי, או שהמודעה כבר לא קיימת.",
+    "action": "לעיון במודעות",
+    "home": "לדף הבית"
+  },
+  "footer": {
+    "copyright": "© {year} O Rent",
+    "navLabel": "מסמכים משפטיים",
+    "terms": "תנאי שימוש",
+    "rentalAgreement": "הסכם השכרה"
+  },
+  "nav": {
+    "home": "O Rent – דף הבית",
+    "listYourItem": "פרסום פריט",
+    "listItem": "פרסום פריט",
+    "menuLabel": "תפריט חשבון",
+    "languageLabel": "שפה",
+    "currentLanguage": "(השפה הנוכחית)",
     "signIn": "כניסה",
-    "signUp": "הרשמה"
+    "signUp": "הרשמה",
+    "myBookings": "ההזמנות שלי",
+    "account": "החשבון שלי",
+    "admin": "ניהול",
+    "signOut": "התנתקות",
+    "search": {
+      "label": "חיפוש פריטים",
+      "categoryLabel": "קטגוריה",
+      "anyCategory": "כל הקטגוריות",
+      "areaLabel": "אזור",
+      "areaPlaceholder": "חיפוש לפי עיר",
+      "startDate": "מתאריך",
+      "endDate": "עד תאריך",
+      "addDate": "הוספת תאריך",
+      "datesNote": "סינון לפי תאריכים עדיין לא פעיל — כרגע מוצגים כל הפריטים.",
+      "submit": "חיפוש",
+      "trigger": "חיפוש לפי עיר או קטגוריה",
+      "dialogTitle": "חיפוש"
+    }
   },
   "auth": {
     "emailLabel": "אימייל",
     "passwordLabel": "סיסמה",
     "googleButton": "המשך עם Google",
     "signIn": {
-      "title": "כניסה",
-      "submit": "כניסה",
-      "submitPending": "מתבצעת כניסה…"
+      "title": "התחברות",
+      "submit": "התחברות",
+      "submitPending": "מתבצעת כניסה…",
+      "subtitle": "ברוכים השבים ל-O Rent"
     },
     "signUp": {
       "title": "הרשמה",
       "submit": "הרשמה",
       "submitPending": "נרשם/ת…",
       "consent": "בהרשמה אני מסכים/ה ל<terms>תנאי השימוש</terms> ול<agreement>הסכם ההשכרה</agreement>.",
-      "confirmEmailNotice": "נשלח מייל אישור — יש לאשר את הכתובת כדי להמשיך."
+      "confirmEmailNotice": "נשלח מייל אישור — יש לאשר את הכתובת כדי להמשיך.",
+      "subtitle": "פותחים חשבון אחד כדי לשכור ולהשכיר",
+      "confirmEmailTitle": "כמעט סיימנו — בדקו את המייל"
+    },
+    "or": "או",
+    "noAccount": "אין לך חשבון?",
+    "haveAccount": "כבר יש לך חשבון?",
+    "showPassword": "הצגת הסיסמה",
+    "hidePassword": "הסתרת הסיסמה",
+    "passwordHint": "לפחות {min} תווים",
+    "callbackFailed": "ההתחברות לא הושלמה. אפשר לנסות שוב.",
+    "errors": {
+      "emailRequired": "יש להזין כתובת אימייל",
+      "emailInvalid": "כתובת האימייל לא תקינה",
+      "passwordRequired": "יש להזין סיסמה",
+      "passwordTooShort": "הסיסמה צריכה להכיל לפחות {min} תווים"
     }
   },
   "account": {
@@ -39,7 +105,26 @@
     "statusNotVerified": "לא מאומת",
     "idStatusPending": "בבדיקה",
     "idStatusNotUploaded": "לא הועלה",
-    "signOut": "התנתקות"
+    "signOut": "התנתקות",
+    "progress": "{done} מתוך {total} הושלמו",
+    "progressTitle": "סיימו את האימות כדי לשכור ולהשכיר",
+    "progressBody": "טלפון מאומת נדרש להזמנה ולפרסום מודעה. תמונת תעודת זהות עוזרת לבנות אמון.",
+    "verifyPhoneCta": "אימות טלפון",
+    "uploadIdCta": "העלאת תעודת זהות",
+    "phoneTodoHint": "קוד חד-פעמי ב-SMS",
+    "phoneDoneHint": "אפשר להזמין ולפרסם",
+    "idTodoHint": "נבדקת ידנית על ידי הצוות",
+    "idPendingHint": "התקבלה, ממתינה לבדיקה",
+    "idDoneHint": "הזהות אומתה",
+    "shortcutsHeading": "קיצורי דרך",
+    "myBookings": "ההזמנות שלי",
+    "myBookingsHint": "השכרות ובקשות על הפריטים שלך",
+    "listItem": "פרסום פריט",
+    "listItemHint": "מודעה חדשה תוך כמה דקות",
+    "publicProfile": "הפרופיל הציבורי",
+    "publicProfileHint": "איך אחרים רואים אותך",
+    "admin": "ניהול",
+    "adminHint": "הגדרות, אימותים ומחלוקות"
   },
   "onboardingPhone": {
     "title": "אימות מספר טלפון",
@@ -48,13 +133,26 @@
     "phonePlaceholder": "+972501234567",
     "sendCode": "שלח קוד",
     "sendCodePending": "שולח קוד…",
-    "codeSentTo": "קוד נשלח ל-{phone}",
+    "codeSentTo": "שלחנו קוד אל <num>{phone}</num>",
     "codeLabel": "קוד אימות",
     "verify": "אימות",
     "verifyPending": "מאמת…",
     "errors": {
       "noVerifiedPhone": "לא נמצא מספר טלפון מאומת בסשן"
-    }
+    },
+    "step": "שלב 1 מתוך 2",
+    "subtitle": "טלפון מאומת נדרש כדי להזמין ולפרסם. נשלח אליך קוד חד-פעמי ב-SMS.",
+    "phoneHint": "כולל קידומת מדינה. המספר נחשף לצד השני רק אחרי שהזמנה מאושרת.",
+    "changeNumber": "שינוי מספר",
+    "noCode": "לא קיבלת קוד?",
+    "resend": "שליחה חוזרת",
+    "resendPending": "שולח…",
+    "resendIn": "שליחה חוזרת בעוד {seconds} שנ׳",
+    "codeResent": "שלחנו קוד חדש.",
+    "verifiedTitle": "הטלפון שלך מאומת",
+    "continue": "המשך",
+    "nextIdPhoto": "לשלב הבא: תעודת זהות",
+    "backToAccount": "חזרה לחשבון"
   },
   "onboardingIdPhoto": {
     "title": "תעודת זהות",
@@ -68,41 +166,110 @@
       "reauth": "יש להתחבר מחדש",
       "notSignedIn": "לא מחובר",
       "invalidPath": "נתיב לא תקין"
-    }
+    },
+    "step": "שלב 2 מתוך 2",
+    "subtitle": "צלמו את תעודת הזהות כך שהפרטים קריאים. הצוות שלנו בודק אותה ידנית.",
+    "chooseFile": "בחירת תמונה",
+    "fileHint": "או גררו לכאן קובץ תמונה",
+    "selectedAlt": "תצוגה מקדימה של התמונה שנבחרה",
+    "chooseAnother": "בחירת תמונה אחרת",
+    "uploadedHeading": "התמונה שהעלית",
+    "reviewNote": "נעדכן את הסטטוס אחרי הבדיקה הידנית. אפשר להחליף את התמונה עד שהיא נבדקת.",
+    "verifiedNote": "הזהות שלך אומתה. אין צורך בפעולה נוספת.",
+    "privacyNote": "התמונה נשמרת באחסון פרטי ונחשפת רק לצוות לצורך אימות. היא לא מוצגת למשתמשים אחרים.",
+    "replace": "החלפת התמונה",
+    "cancelReplace": "ביטול",
+    "backToAccount": "חזרה לחשבון"
   },
   "listingsBrowse": {
     "title": "מודעות",
     "filters": {
-      "category": "קטגוריה",
-      "allCategories": "כל הקטגוריות",
       "area": "אזור",
-      "priceMin": "מחיר מינימלי",
-      "priceMax": "מחיר מקסימלי",
+      "priceMin": "מינימום (₪)",
+      "priceMax": "מקסימום (₪)",
       "startDate": "מתאריך",
       "endDate": "עד תאריך",
-      "availabilityTitle": "זמינות — בקרוב: עדיין אין הזמנות שחופפות לבדוק מולן",
-      "submit": "סינון"
+      "availabilityTitle": "זמינות — בקרוב: עדיין אין הזמנות שחופפות לבדוק מולן"
     },
     "availabilityNote": "סינון לפי תאריכים אינו פעיל עדיין — בדיקת זמינות מול הזמנות קיימות תתאפשר בשלב הבא.",
-    "empty": "לא נמצאו מודעות.",
+    "empty": "לא נמצאו מודעות",
     "emptyHint": "נסו להרחיב את טווח החיפוש או לבחור קטגוריה, אזור או מחיר אחרים.",
-    "perDay": "/ יום"
+    "resultCount": "{count, plural, =0 {אין פריטים} one {פריט אחד} other {# פריטים}}",
+    "categoriesLabel": "קטגוריות",
+    "allChip": "הכול",
+    "filtersButton": "סינון",
+    "filtersTitle": "סינון",
+    "priceHeading": "מחיר ליום",
+    "datesHeading": "תאריכים",
+    "clearFilters": "ניקוי",
+    "clearAll": "ניקוי כל המסננים",
+    "showResults": "הצגת תוצאות",
+    "activeFiltersLabel": "מסננים פעילים",
+    "removeFilter": "הסרת הסינון {label}",
+    "priceRange": "₪{min}–₪{max}",
+    "priceFrom": "מ־₪{min}",
+    "priceUpTo": "עד ₪{max}",
+    "dateFrom": "מ־{date}",
+    "dateUntil": "עד {date}"
   },
   "listingsDetail": {
-    "ownerRating": "{rating} ({count} חוות דעת) · בעל הנכס",
-    "ownerNoReviews": "בעל הנכס · אין עדיין חוות דעת",
-    "priceLine": "₪{price} / יום · מינימום {days} ימים",
-    "deposit": "פיקדון: ₪{amount}",
-    "signInToBook": "יש להתחבר כדי להזמין",
+    "ownerLabel": "המשכיר/ה",
+    "viewProfile": "לפרופיל",
+    "ownerRatingLabel": "דירוג המשכיר/ה: {rating} מתוך 5, {count, plural, one {חוות דעת אחת} other {# חוות דעת}}",
+    "noReviews": "אין עדיין חוות דעת",
+    "deposit": "פיקדון ₪{amount}",
+    "noDeposit": "ללא פיקדון",
+    "noDepositShort": "אין",
+    "minDays": "מינימום {days, plural, one {יום אחד} other {# ימים}}",
+    "minDaysValue": "{days, plural, one {יום אחד} other {# ימים}}",
+    "factMinDays": "השכרה מינימלית",
+    "factDeposit": "פיקדון",
+    "factArea": "אזור",
+    "aboutTitle": "על הפריט",
+    "detailsTitle": "פרטים",
+    "yes": "כן",
+    "no": "לא",
+    "howItWorksTitle": "איך זה עובד",
+    "howItWorks": {
+      "step1Title": "שולחים בקשה",
+      "step1Body": "בוחרים תאריכים ושולחים בקשת הזמנה. עדיין לא מחויבים.",
+      "step2Title": "המשכיר/ה מאשר/ת",
+      "step2Body": "עם האישור דמי השכירות נגבים, והפיקדון נחסם בכרטיס בלי לחייב אותו.",
+      "step3Title": "איסוף",
+      "step3Body": "אחרי האישור נחשפים מספר הטלפון ונקודת המפגש. שני הצדדים מאשרים את האיסוף באפליקציה.",
+      "step4Title": "החזרה",
+      "step4Body": "מחזירים את הפריט ומאשרים את ההחזרה. הפיקדון משתחרר בתום חלון הבדיקה."
+    },
+    "photoAlt": "{title} — תמונה {n} מתוך {total}",
+    "noPhotos": "אין תמונות לפריט הזה",
+    "photosTitle": "כל התמונות",
+    "showAllPhotos": "הצגת כל {count} התמונות",
+    "bookingAside": "הזמנה",
+    "bookTitle": "בקשת הזמנה",
+    "bookCta": "בדיקת מחיר והזמנה",
+    "signInToBook": "התחברות להזמנה",
+    "signInHint": "אחרי ההתחברות תחזרו ישר למודעה הזו.",
     "ownListing": "זו המודעה שלך",
-    "verifyPhonePrompt": "יש לאמת מספר טלפון לפני הזמנה"
+    "verifyPhonePrompt": "כדי להזמין צריך לאמת מספר טלפון. זה לוקח פחות מדקה.",
+    "verifyPhoneAction": "אימות טלפון",
+    "notBookable": "המודעה אינה זמינה להזמנה כרגע — ייתכן שהיא ממתינה לאישור.",
+    "notBookableShort": "לא זמין להזמנה"
   },
   "bookingRequest": {
-    "heading": "בקשת הזמנה",
-    "startDateLabel": "מתאריך",
-    "endDateLabel": "עד תאריך",
-    "submit": "שלח בקשת הזמנה",
-    "success": "בקשת ההזמנה נשלחה. ניתן לעקוב אחריה בעמוד <link>ההזמנות שלי</link>.",
+    "heading": "תאריכי ההשכרה",
+    "startDateLabel": "איסוף",
+    "endDateLabel": "החזרה",
+    "submit": "שליחת בקשת הזמנה",
+    "noChargeYet": "לא תחויבו עד שהמשכיר/ה יאשר/ת את הבקשה.",
+    "summaryDays": "₪{price} × {days, plural, one {יום אחד} other {# ימים}}",
+    "minApplied": "תקופת ההשכרה המינימלית היא {days, plural, one {יום אחד} other {# ימים}}.",
+    "depositHold": "פיקדון (נחסם, לא נגבה)",
+    "total": "סה״כ לתשלום",
+    "datesLabel": "תאריכים",
+    "successTitle": "בקשת ההזמנה נשלחה",
+    "successBody": "אפשר לעקוב אחרי הסטטוס שלה בעמוד ההזמנות שלי.",
+    "viewBookings": "להזמנות שלי",
+    "keepBrowsing": "להמשך עיון",
     "errors": {
       "verifyPhone": "יש לאמת מספר טלפון לפני הזמנה",
       "missingDates": "יש לבחור תאריכי השכרה",
@@ -115,7 +282,13 @@
     "title": "מודעה חדשה",
     "sections": {
       "details": "פרטי המודעה",
-      "categoryFields": "פרטי קטגוריה"
+      "categoryFields": "פרטי קטגוריה",
+      "category": "קטגוריה",
+      "categoryHint": "הקטגוריה קובעת אילו פרטים נבקש.",
+      "basics": "פרטים בסיסיים",
+      "photos": "תמונות",
+      "pricing": "מחיר ופיקדון",
+      "location": "מיקום"
     },
     "fields": {
       "title": "כותרת",
@@ -126,10 +299,14 @@
       "depositAmount": "סכום פיקדון (₪)",
       "locationArea": "אזור (ציבורי — עיר/שכונה)",
       "locationExact": "כתובת / נקודת מסירה מדויקת (פרטי — נחשף לשוכר רק לאחר אישור הזמנה)",
-      "photos": "תמונות"
+      "photos": "תמונות",
+      "pricePerDayShort": "מחיר ליום",
+      "depositAmountShort": "פיקדון",
+      "locationAreaShort": "אזור",
+      "locationExactShort": "כתובת או נקודת מסירה"
     },
     "selectPlaceholder": "בחר/י",
-    "uploadingPhotos": "מעלה תמונות...",
+    "uploadingPhotos": "מעלה…",
     "submit": "פרסום מודעה",
     "errors": {
       "verifyPhone": "יש לאמת מספר טלפון לפני יצירת מודעה",
@@ -139,10 +316,80 @@
       "invalidPrice": "מחיר ליום לא תקין",
       "invalidMinDays": "מספר ימי השכרה מינימלי לא תקין",
       "invalidDeposit": "סכום פיקדון לא תקין",
-      "invalidCategory": "קטגוריה לא תקינה"
+      "invalidCategory": "קטגוריה לא תקינה",
+      "requiredField": "שדה חובה",
+      "invalidNumber": "יש להזין מספר"
+    },
+    "subtitle": "ככל שהפרטים מדויקים יותר, כך קל יותר לשוכרים להחליט.",
+    "optional": "(רשות)",
+    "currencyPrefix": "₪",
+    "addPhotos": "הוספת תמונות",
+    "photosCover": "תמונה ראשית",
+    "photoAlt": "תמונה {n}",
+    "removePhoto": "הסרת תמונה {n}",
+    "photoCount": "{count, plural, one {תמונה אחת} other {# תמונות}}",
+    "errorSummary": "{count, plural, one {יש שדה אחד לתיקון} other {יש # שדות לתיקון}}",
+    "waitForUpload": "ממתינים לסיום העלאת התמונות…",
+    "moderationNote": "מודעות חדשות נבדקות על ידי הצוות לפני שהן מתפרסמות.",
+    "helpers": {
+      "title": "קצר וברור, למשל: ״מקדחה רוטטת בוש״",
+      "description": "מצב הפריט, מה כלול ומה חשוב לדעת לפני ההשכרה.",
+      "photos": "התמונה הראשונה תופיע ככריכת המודעה.",
+      "photosDrop": "או גררו לכאן. אפשר לבחור כמה תמונות בבת אחת.",
+      "deposit": "נחסם בכרטיס של השוכר ומשוחרר אחרי ההחזרה.",
+      "area": "מוצג לכולם — עיר או שכונה.",
+      "exact": "פרטי. נחשף לשוכר רק אחרי שתאשרו את ההזמנה."
     }
   },
   "bookings": {
+    "title": "הזמנות",
+    "description": "כל מה שאתם שוכרים ומשכירים, במקום אחד.",
+    "tabs": {
+      "label": "סוג ההזמנות",
+      "renting": "אני שוכר/ת",
+      "lending": "אני משכיר/ה",
+      "withCount": "{label} · {count}"
+    },
+    "groups": {
+      "action": "ממתין לפעולה שלך",
+      "active": "פעילות וקרובות",
+      "past": "הסתיימו",
+      "allCaughtUp": "אין כרגע שום דבר שממתין לך."
+    },
+    "row": {
+      "total": "סה״כ",
+      "deposit": "פיקדון {amount}"
+    },
+    "hints": {
+      "renter": {
+        "requested": "הבקשה נשלחה. ממתינים לאישור של בעל/ת הפריט.",
+        "approved": "ההזמנה אושרה והתשלום בעיבוד.",
+        "returned": "אם לא תוגש תביעת נזק, הפיקדון ישוחרר בתום חלון הבדיקה.",
+        "disputed": "צוות O Rent בודק את התביעה על ההזמנה הזו."
+      },
+      "lessor": {
+        "approved": "התשלום של השוכר/ת בעיבוד.",
+        "returned": "בדקו את הפריט. אפשר לדווח על נזק עד סוף חלון הבדיקה.",
+        "disputed": "צוות O Rent בודק את התביעה שהוגשה."
+      }
+    },
+    "empty": {
+      "rentingTitle": "עוד לא שכרתם כלום",
+      "rentingBody": "הזמנות שתשלחו יופיעו כאן, עם התאריכים, הסטטוס ופרטי המסירה.",
+      "lendingTitle": "אין עדיין בקשות להשכרה",
+      "lendingBody": "כשמישהו יבקש לשכור פריט שלכם, הבקשה תופיע כאן לאישור.",
+      "lendingCta": "פרסום פריט"
+    },
+    "dialogs": {
+      "cancelTitle": "ביטול ההזמנה",
+      "keepBooking": "השארת ההזמנה",
+      "pickupTitle": "אישור איסוף",
+      "pickupBody": "אשרו רק אחרי שהפריט עבר ידיים. אפשר לצרף תמונה של מצב הפריט לתיעוד.",
+      "returnTitle": "אישור החזרה",
+      "returnBody": "אשרו רק אחרי שהפריט הוחזר. אפשר לצרף תמונה של מצב הפריט לתיעוד.",
+      "damageTitle": "דיווח על נזק",
+      "damageBody": "צרפו תמונה ותיאור של הנזק. צוות O Rent יבדוק את התביעה, והפיקדון יישאר מוקפא עד להכרעה."
+    },
     "status": {
       "requested": "ממתינה לאישור",
       "approved": "באישור תשלום",
@@ -170,14 +417,16 @@
     "lessorCancelledCount": "ביטלת {count} הזמנות כבעל נכס.",
     "photoLabel": "תמונה (אופציונלי)",
     "photoSelected": "תמונה נבחרה: {name}",
-  "coordination": {
-    "title": "פרטי תיאום מסירה",
-    "phone": "טלפון של {party}: {phone}",
-    "location": "מקום מסירה: {location}",
-    "notProvided": "לא צוין",
-    "renter": "השוכר/ת",
-    "owner": "בעל/ת הנכס"
-  },
+    "coordination": {
+      "title": "פרטי תיאום מסירה",
+      "phone": "טלפון של {party}: {phone}",
+      "location": "מקום מסירה: {location}",
+      "notProvided": "לא צוין",
+      "renter": "השוכר/ת",
+      "owner": "בעל/ת הנכס",
+      "phoneOf": "הטלפון של {party}:",
+      "meetingPoint": "נקודת מסירה:"
+    },
     "approve": "אשר",
     "reject": "דחה",
     "cancelConfirm": "לבטל את ההזמנה? הפעולה עשויה לכלול זיכוי וסיום החזקת הפיקדון.",
@@ -195,9 +444,15 @@
     },
     "lateReturn": {
       "button": "דווח על איחור בהחזרה",
-      "prompt": "פרטים נוספים על האיחור (אופציונלי):"
+      "prompt": "פרטים נוספים על האיחור (אופציונלי):",
+      "dialogTitle": "דיווח על איחור בהחזרה",
+      "dialogBody": "הדיווח יעבור לבדיקה של צוות O Rent.",
+      "notesLabel": "פרטים נוספים (לא חובה)"
     },
     "review": {
+      "trigger": "כתיבת חוות דעת",
+      "dialogTitle": "חוות דעת על העסקה",
+      "dialogBody": "דרגו את החוויה מול הצד השני. הדירוג יופיע בפרופיל שלו.",
       "ratingLabel": "דירוג",
       "starLabel": "{n} מתוך 5 כוכבים",
       "commentLabel": "תגובה",
@@ -223,9 +478,134 @@
   },
   "users": {
     "profile": {
-      "title": "דירוג משתמש",
-      "noReviews": "אין עדיין חוות דעת.",
-      "reviewCount": "{count} חוות דעת"
+      "title": "פרופיל משתמש",
+      "memberSince": "ב־O Rent מאז {date}",
+      "noReviews": "אין עדיין חוות דעת",
+      "noReviewsHint": "חוות דעת מופיעות אחרי השכרה שהושלמה.",
+      "reviewCount": "{count, plural, one {חוות דעת אחת} other {# חוות דעת}}",
+      "reviewsTitle": "חוות דעת",
+      "listingsTitle": "פריטים להשכרה",
+      "phoneVerified": "מספר טלפון מאומת",
+      "idVerified": "תעודה מזהה אומתה"
+    }
+  },
+  "admin": {
+    "nav": {
+      "label": "ניווט ניהול",
+      "settings": "הגדרות",
+      "listings": "ניהול מודעות",
+      "verifications": "אימות זהות",
+      "disputes": "תביעות ואיחורים",
+      "metrics": "מדדים"
+    },
+    "settings": {
+      "title": "הגדרות",
+      "description": "הגדרות התפעול של הפלטפורמה. שינויים נכנסים לתוקף מיד עם השמירה.",
+      "groups": {
+        "money": {
+          "title": "עמלה ותזמונים",
+          "description": "כמה הפלטפורמה גובה, ומתי נסגרים חלונות הביטול ותביעות הנזק."
+        },
+        "moderation": {
+          "title": "מודרציית מודעות"
+        },
+        "payments": {
+          "title": "תשלומים"
+        }
+      },
+      "commissionRate": "עמלת פלטפורמה (%)",
+      "cancellationCutoffHours": "חלון ביטול (שעות)",
+      "cancellationCutoffHint": "מספר השעות לפני תחילת ההשכרה שעד אליהן ביטול של השוכר/ת מזכה בהחזר מלא.",
+      "claimWindowHours": "חלון הגשת תביעת נזק (שעות)",
+      "claimWindowHint": "מספר השעות מאישור ההחזרה שבהן המשכיר/ה יכול/ה לדווח על נזק.",
+      "moderationToggle": "אישור מודעות לפני פרסום",
+      "moderationHint": "כשהאפשרות פעילה, מודעות חדשות ממתינות לאישור בעמוד ניהול המודעות.",
+      "paymentMode": "מצב תשלומים",
+      "paymentModeMock": "מדומה (mock)",
+      "paymentModeLive": "אמיתי (live)",
+      "stubBadge": "stub",
+      "liveWarning": "מצב תשלומים אמיתי (live) עדיין לא מחובר בפועל ל-Tranzila. המימוש הנוכחי הוא stub, עד לאישור מנגנון התשלום מול הספק.",
+      "save": "שמירה",
+      "saving": "שומר…",
+      "saved": "נשמר."
+    },
+    "listings": {
+      "title": "ניהול מודעות",
+      "description": "הפעלה וכיבוי של אישור מודעות נעשים ב<link>הגדרות</link>.",
+      "queueTitle": "מודעות בהמתנה לאישור",
+      "pendingBadge": "ממתינה לאישור",
+      "pricePerDay": "{price} ליום",
+      "emptyTitle": "אין מודעות בהמתנה",
+      "emptyBody": "מודעות חדשות יופיעו כאן כשאישור מודעות מופעל.",
+      "approve": "אישור פרסום",
+      "approving": "מאשר…"
+    },
+    "verifications": {
+      "title": "אימות תעודת זהות",
+      "description": "השוו את צילום התעודה לפרטי המשתמש לפני האישור.",
+      "queueTitle": "ממתינות לאימות",
+      "phoneLabel": "טלפון",
+      "pendingBadge": "ממתין לאימות",
+      "idPhotoAlt": "צילום תעודת זהות",
+      "openPhoto": "פתיחת צילום התעודה בגודל מלא",
+      "noPhoto": "הצילום לא זמין",
+      "emptyTitle": "אין בקשות בהמתנה",
+      "emptyBody": "צילומי תעודה חדשים שמשתמשים מעלים יופיעו כאן.",
+      "approve": "אישור",
+      "approving": "מאשר…"
+    },
+    "disputes": {
+      "title": "תביעות ודיווחי איחור",
+      "description": "בדקו את הראיות והחליטו כמה לגבות מהפיקדון, אם בכלל.",
+      "queueTitle": "תביעות פתוחות",
+      "triggers": {
+        "damage_claim_filed": "תביעת נזק",
+        "late_return_flagged": "דיווח איחור בהחזרה"
+      },
+      "notesLabel": "פרטים מהמדווח/ת",
+      "photoAlt": "תיעוד התביעה",
+      "openPhoto": "פתיחת תמונת התיעוד בגודל מלא",
+      "emptyTitle": "אין תביעות פתוחות",
+      "emptyBody": "תביעות נזק ודיווחי איחור שמוגשים יופיעו כאן להכרעה.",
+      "resolve": {
+        "rentalFee": "דמי השכרה",
+        "deposit": "פיקדון",
+        "commission": "עמלת פלטפורמה",
+        "captureLabel": "סכום לתפיסה מהפיקדון (₪)",
+        "captureHint": "0 משחרר את הפיקדון במלואו. מקסימום {max}.",
+        "submit": "אישור החלטה",
+        "saving": "שומר…"
+      }
+    },
+    "metrics": {
+      "title": "מדדים",
+      "description": "מדדי הפיילוט, מחושבים בכל טעינת עמוד. מתחת לכל מספר מופיעה הנוסחה שלו.",
+      "items": {
+        "available": {
+          "label": "פריטים זמינים",
+          "formula": "count(listings) כאשר status = 'published'"
+        },
+        "bookingRate": {
+          "label": "שיעור הזמנה מצפיות",
+          "formula": "סה״כ בקשות הזמנה (bookings) / סה״כ צפיות (listings.view_count)"
+        },
+        "repeatRate": {
+          "label": "שיעור שכירות חוזרת",
+          "formula": "מבין שוכרים עם לפחות הזמנה אחת completed, אחוז עם יותר מהזמנה אחת completed"
+        },
+        "avgValue": {
+          "label": "ערך עסקה ממוצע",
+          "formula": "avg(rental_fee) להזמנות במצב completed"
+        },
+        "cancellationRate": {
+          "label": "שיעור ביטולים",
+          "formula": "הזמנות cancelled / הזמנות שאינן requested (בקשה לבדה לא נחשבת מחויבות)"
+        },
+        "netRevenue": {
+          "label": "הכנסה נטו לעסקה",
+          "formula": "avg(rental_fee * commission_rate_snapshot / 100) להזמנות במצב completed"
+        }
+      }
     }
   },
   "legal": {

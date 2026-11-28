@@ -3,7 +3,8 @@
 import { eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { requirePhoneVerified } from "@/lib/auth/guards";
-import { computeRentalDays, hasOverlappingBooking } from "@/lib/bookings";
+import { hasOverlappingBooking } from "@/lib/bookings";
+import { computeRentalDays } from "@/lib/rental-days";
 import { getDb } from "@/lib/db";
 import { bookings, listings } from "@/lib/schema";
 import { notifyBookingEvent } from "@/lib/notifications";

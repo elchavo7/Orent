@@ -1,31 +1,48 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { SignUpForm } from "./sign-up-form";
+import { AuthForm } from "../auth-form";
+import { AuthShell } from "../auth-shell";
+import { safeNext, withNext } from "../safe-next";
 
-export default async function SignUpPage() {
-  const t = await getTranslations("auth.signUp");
+const linkClass =
+  "font-medium text-foreground underline underline-offset-4 transition-colors duration-150 hover:text-accent";
+
+export default async function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const next = safeNext(params.next);
+  const t = await getTranslations("auth");
+
+  const consent = t.rich("signUp.consent", {
+    terms: (chunks) => (
+      <Link href="/legal/terms" className={linkClass}>
+        {chunks}
+      </Link>
+    ),
+    agreement: (chunks) => (
+      <Link href="/legal/rental-agreement" className={linkClass}>
+        {chunks}
+      </Link>
+    ),
+  });
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center p-6 sm:p-16">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <h1 className="text-2xl font-semibold text-foreground">{t("title")}</h1>
-        <div className="rounded-lg border border-border bg-surface p-6 shadow-sm">
-          <SignUpForm />
-        </div>
-        <p className="text-center text-xs text-muted-foreground">
-          {t.rich("consent", {
-            terms: (chunks) => (
-              <Link href="/legal/terms" className="text-accent underline">
-                {chunks}
-              </Link>
-            ),
-            agreement: (chunks) => (
-              <Link href="/legal/rental-agreement" className="text-accent underline">
-                {chunks}
-              </Link>
-            ),
-          })}
+    <AuthShell
+      title={t("signUp.title")}
+      subtitle={t("signUp.subtitle")}
+      footer={
+        <p>
+          {t("haveAccount")}{" "}
+          <Link href={withNext("/sign-in", next)} className={linkClass}>
+            {t("signIn.title")}
+          </Link>
         </p>
-      </div>
-    </main>
+      }
+    >
+      <AuthForm mode="signUp" next={next} consent={consent} />
+    </AuthShell>
   );
 }

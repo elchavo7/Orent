@@ -2,84 +2,65 @@
 
 import { Paperclip } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { FieldError, Label, Textarea } from "@/components/ui/input";
+import { Label, Textarea } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
 import { fileDamageClaim } from "./actions";
+import { ActionDialog, PhotoInput } from "./action-dialog";
 
 // Lessor-only, from a `returned` booking still within the claim window —
 // photo + notes are both required (enforced again server-side).
 export function DamageClaimForm({ bookingId }: { bookingId: string }) {
   const t = useTranslations("bookings");
   const tCommon = useTranslations("common.errors");
-  const router = useRouter();
   const photoInputId = useId();
   const notesId = useId();
   const [file, setFile] = useState<File | null>(null);
   const [notes, setNotes] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!file || !notes.trim()) {
-      setError(t("damageClaim.errors.missingFields"));
-      return;
-    }
-    setLoading(true);
-    setError(null);
+  async function submit(): Promise<string | null> {
+    if (!file || !notes.trim()) return t("damageClaim.errors.missingFields");
 
     const supabase = createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) {
-      setLoading(false);
-      setError(tCommon("reauth"));
-      return;
-    }
+    if (!user) return tCommon("reauth");
     const ext = file.name.split(".").pop() ?? "jpg";
     const path = `${user.id}/${Date.now()}.${ext}`;
     const { error: uploadError } = await supabase.storage
       .from("booking-photos")
       .upload(path, file);
-    if (uploadError) {
-      setLoading(false);
-      setError(uploadError.message);
-      return;
-    }
+    if (uploadError) return uploadError.message;
 
     const result = await fileDamageClaim(bookingId, path, notes);
-    setLoading(false);
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-    router.refresh();
+    return result.ok ? null : result.error;
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1.5">
+    <ActionDialog
+      triggerLabel={t("damageClaim.submit")}
+      title={t("dialogs.damageTitle")}
+      description={t("dialogs.damageBody")}
+      submitLabel={t("damageClaim.submit")}
+      submitVariant="danger"
+      onOpen={() => {
+        setFile(null);
+        setNotes("");
+      }}
+      onSubmit={submit}
+    >
+      <div className="flex flex-col gap-2">
         <Label htmlFor={photoInputId}>{t("damageClaim.photoLabel")}</Label>
-        <input
-          id={photoInputId}
-          type="file"
-          accept="image/*"
-          required
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground hover:file:bg-surface-muted"
-        />
+        <PhotoInput id={photoInputId} required onChange={setFile} />
         {file && (
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Paperclip size={12} strokeWidth={1.5} className="shrink-0" />
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Paperclip size={14} strokeWidth={1.5} aria-hidden className="shrink-0" />
             {t("photoSelected", { name: file.name })}
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Label htmlFor={notesId}>{t("damageClaim.notesLabel")}</Label>
         <Textarea
           id={notesId}
@@ -89,10 +70,6 @@ export function DamageClaimForm({ bookingId }: { bookingId: string }) {
           onChange={(e) => setNotes(e.target.value)}
         />
       </div>
-      <Button type="submit" variant="danger" disabled={loading} className="self-start">
-        {t("damageClaim.submit")}
-      </Button>
-      <FieldError>{error}</FieldError>
-    </form>
+    </ActionDialog>
   );
 }

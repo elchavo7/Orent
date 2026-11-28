@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Container } from "@/components/ui/container";
 import { isAdminEmail } from "@/lib/auth/guards";
 import { createClient } from "@/lib/supabase/server";
 import { AdminNav } from "./admin-nav";
@@ -20,9 +21,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="border-b border-border bg-surface-muted/40">
+      <Container className="pt-4 sm:pt-6">
         <AdminNav />
-      </div>
+      </Container>
       {children}
     </div>
   );

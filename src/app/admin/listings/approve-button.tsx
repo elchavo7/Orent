@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { approveListing } from "./actions";
 
 export function ApproveButton({ listingId }: { listingId: string }) {
+  const t = useTranslations("admin.listings");
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,9 +27,13 @@ export function ApproveButton({ listingId }: { listingId: string }) {
   return (
     <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
       <Button onClick={handleClick} disabled={loading}>
-        {loading ? "מאשר…" : "אשר פרסום"}
+        {loading ? t("approving") : t("approve")}
       </Button>
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

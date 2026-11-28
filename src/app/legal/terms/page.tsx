@@ -1,46 +1,34 @@
 import { getTranslations } from "next-intl/server";
+import { LegalArticle, LegalSection } from "../legal-section";
 
 export default async function TermsPage() {
   const t = await getTranslations("legal.terms");
   const userResponsibilityItems = t.raw("userResponsibility.items") as string[];
 
   return (
-    <article className="flex flex-col gap-8">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("serviceNature.heading")}</h2>
-        <p className="leading-relaxed text-foreground">{t("serviceNature.body")}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("commission.heading")}</h2>
-        <p className="leading-relaxed text-foreground">{t("commission.body")}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("userResponsibility.heading")}</h2>
-        <ul className="list-inside list-disc leading-relaxed text-foreground">
+    <LegalArticle title={t("title")}>
+      <LegalSection heading={t("serviceNature.heading")}>
+        <p>{t("serviceNature.body")}</p>
+      </LegalSection>
+      <LegalSection heading={t("commission.heading")}>
+        <p>{t("commission.body")}</p>
+      </LegalSection>
+      <LegalSection heading={t("userResponsibility.heading")}>
+        <ul className="flex list-disc flex-col gap-2 ps-5 marker:text-muted-foreground">
           {userResponsibilityItems.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
         </ul>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("liability.heading")}</h2>
-        <p className="leading-relaxed text-foreground">{t("liability.body")}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("pilotStage.heading")}</h2>
-        <p className="leading-relaxed text-foreground">{t("pilotStage.body")}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold text-foreground">{t("contact.heading")}</h2>
-        <p className="leading-relaxed text-foreground">{t("contact.body")}</p>
-      </section>
-    </article>
+      </LegalSection>
+      <LegalSection heading={t("liability.heading")}>
+        <p>{t("liability.body")}</p>
+      </LegalSection>
+      <LegalSection heading={t("pilotStage.heading")}>
+        <p>{t("pilotStage.body")}</p>
+      </LegalSection>
+      <LegalSection heading={t("contact.heading")}>
+        <p>{t("contact.body")}</p>
+      </LegalSection>
+    </LegalArticle>
   );
 }

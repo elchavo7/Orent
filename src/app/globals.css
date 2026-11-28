@@ -1,28 +1,78 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   O Rent tokens. Raw values live on :root (light) and are re-pointed for dark
+   mode below; Tailwind reads them through `@theme inline`, so every utility
+   (bg-surface, text-muted-foreground, border-border-strong, …) follows the
+   scheme automatically. Contrast notes are WCAG ratios against the surface
+   the token is meant to sit on.
+   --------------------------------------------------------------------------- */
 :root {
-  --background: #fbfaf9;
-  --foreground: #1c1a19;
+  /* Canvas + text */
+  --background: #ffffff;
+  --foreground: #222222;
   --surface: #ffffff;
-  --surface-muted: #f3f1ef;
-  --border: #e4e0dc;
-  --muted-foreground: #6b6560;
+  --surface-muted: #f7f7f7;
+  --muted-foreground: #6a6a6a; /* 5.4:1 on white */
 
-  /* Accent — warm wine/berry, carries primary actions, links, focus,
-     selection and status only. Never decoration. */
-  --accent: #9f2742;
-  --accent-foreground: #fff8f6;
-  --accent-hover: #841f36;
-  --accent-muted: #f6e4e7;
+  /* Lines: hairline for dividers/cards, strong for form-control edges
+     (3.2:1 on white — meets the 3:1 non-text contrast floor). */
+  --border: #dddddd;
+  --border-subtle: #ebebeb;
+  --border-strong: #8f8f8f;
 
-  --success: #2f6d4f;
-  --success-muted: #e3f0e8;
-  --danger: #b3261e;
-  --danger-muted: #fbe9e7;
+  /* Accent — O Rent rose/coral. Primary CTAs, search button, active state,
+     links. Never decoration. #D7364C: 4.6:1 white-on-accent and
+     accent-on-white (AA for body text). */
+  --accent: #d7364c;
+  --accent-foreground: #ffffff;
+  --accent-hover: #b8263e; /* also the AA-safe text color on accent-muted (5.6:1) */
+  --accent-muted: #fff0f2;
+
+  --success: #1f7a4d;
+  --success-muted: #e8f5ee;
+  --danger: #c13515;
+  --danger-muted: #fdeeea;
   --warning: #8a5a12;
-  --warning-muted: #faefd9;
+  --warning-muted: #fdf3e1;
+
+  /* Elevation — only floating things get a shadow. */
+  --shadow-card: 0 6px 20px rgb(0 0 0 / 0.08);
+  --shadow-float: 0 6px 16px rgb(0 0 0 / 0.12);
+  --shadow-menu: 0 2px 16px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.04);
 
   --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141414;
+    --foreground: #f2f2f2;
+    --surface: #1f1f1f;
+    --surface-muted: #262626;
+    --muted-foreground: #a3a3a3; /* 6.5:1 on surface */
+
+    --border: #333333;
+    --border-subtle: #2a2a2a;
+    --border-strong: #6b6b6b;
+
+    /* Light rose on dark; text on it is dark (7:1). */
+    --accent: #ff6b7d;
+    --accent-foreground: #1a0a0d;
+    --accent-hover: #ff8a99;
+    --accent-muted: #3a1a20;
+
+    --success: #6fcf9b;
+    --success-muted: #16291f;
+    --danger: #f08a7a;
+    --danger-muted: #2e1512;
+    --warning: #e3b05c;
+    --warning-muted: #2c2110;
+
+    --shadow-card: 0 6px 20px rgb(0 0 0 / 0.45);
+    --shadow-float: 0 6px 16px rgb(0 0 0 / 0.55);
+    --shadow-menu: 0 2px 16px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
 }
 
 @theme inline {
@@ -31,6 +81,8 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
   --color-muted-foreground: var(--muted-foreground);
 
   --color-accent: var(--accent);
@@ -46,50 +98,107 @@
   --color-warning-muted: var(--warning-muted);
 
   --font-sans: var(--font-rubik);
+
+  /* shadow-card / shadow-float / shadow-menu */
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-menu: var(--shadow-menu);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #16140f;
-    --foreground: #f3efe9;
-    --surface: #1e1b16;
-    --surface-muted: #262220;
-    --border: #38332d;
-    --muted-foreground: #a69c92;
+@theme {
+  /* Radius scale (Tailwind defaults, pinned so the intent is explicit):
+     lg = buttons/inputs, xl = images/thumbnails, 2xl = cards/gallery,
+     full = pills (search bar, chips, avatars). */
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
 
-    --accent: #e8647e;
-    --accent-foreground: #1c0a0e;
-    --accent-hover: #ef8396;
-    --accent-muted: #3a1620;
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 
-    --success: #6fcf9b;
-    --success-muted: #16291f;
-    --danger: #e7877f;
-    --danger-muted: #2e1512;
-    --warning: #e3b05c;
-    --warning-muted: #2c2110;
+  /* animate-fade-in / animate-menu-in */
+  --animate-fade-in: fade-in 200ms var(--ease-out-soft) both;
+  --animate-menu-in: menu-in 160ms var(--ease-out-soft) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Reserve the scrollbar lane so the sticky header and centered layouts
+     don't jump sideways between short and long pages or when a dialog
+     locks scroll. */
+  scrollbar-gutter: stable;
+  /* Native controls (date pickers, select popups, scrollbars) follow the
+     theme instead of rendering light chrome on the dark canvas. */
+  color-scheme: light dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 /* Browser surfaces: theme what we didn't draw, not just what we did. */
 ::selection {
   background: var(--accent-muted);
-  color: var(--accent);
+  color: var(--foreground);
 }
 
+/* One focus ring for the whole app: near-black (light text in dark mode),
+   offset so it reads on any surface. Outline follows each element's own
+   border-radius, so don't override radius here.
+   Components that draw their own indicator (input ring, menu row fill,
+   search segment ring) opt out with `focus-visible:outline-none!` — the
+   important flag is needed because this rule is unlayered and would
+   otherwise beat every utility, stacking a second box on those indicators. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--foreground);
   outline-offset: 2px;
-  border-radius: calc(var(--radius) * 0.5);
 }
 
 input::placeholder,
 textarea::placeholder {
   color: var(--muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

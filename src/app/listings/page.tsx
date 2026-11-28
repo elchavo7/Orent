@@ -1,22 +1,38 @@
 import { and, eq, gte, ilike, lte, type SQL } from "drizzle-orm";
-import { ImageOff, Search, SearchX } from "lucide-react";
+import { SearchX, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input, Label, Select } from "@/components/ui/input";
+import { Container } from "@/components/ui/container";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ListingCard } from "@/components/ui/listing-card";
 import { getDb } from "@/lib/db";
+import {
+  formatDate,
+  formatDateRange,
+  formatPrice,
+  formatShekels,
+} from "@/lib/format";
 import { categories, listings } from "@/lib/schema";
+import { CategoryChips } from "../_components/category-chips";
+import {
+  ListingFilters,
+  type FilterValues,
+} from "../_components/listing-filters";
 
 // Public browse — published listings only, never selects location_exact
 // (see CLAUDE.md Phase 3 location-privacy requirement). The start/end date
 // filter is UI-only for now: booking/availability tables don't exist until
 // Phase 4, so there is nothing yet to exclude overlapping listings against.
 
-// Drops trailing ".00" for whole numbers but keeps cents otherwise, so ₪
-// amounts read consistently across the browse grid without noisy zeros.
-function formatPrice(value: string | number): string {
-  const n = typeof value === "string" ? Number(value) : value;
-  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+type ParamName = keyof FilterValues;
+
+// /listings?… with `overrides` applied; an empty override drops the param.
+function browseHref(values: FilterValues, overrides: Partial<FilterValues>) {
+  const next = { ...values, ...overrides };
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(next)) if (v) qs.set(k, v);
+  const s = qs.toString();
+  return s ? `/listings?${s}` : "/listings";
 }
 
 export default async function ListingsPage({
@@ -27,8 +43,10 @@ export default async function ListingsPage({
   const params = await searchParams;
   const categoryId = params.category ? Number(params.category) : undefined;
   const area = typeof params.area === "string" ? params.area.trim() : "";
-  const priceMin = typeof params.priceMin === "string" ? params.priceMin.trim() : "";
-  const priceMax = typeof params.priceMax === "string" ? params.priceMax.trim() : "";
+  const priceMin =
+    typeof params.priceMin === "string" ? params.priceMin.trim() : "";
+  const priceMax =
+    typeof params.priceMax === "string" ? params.priceMax.trim() : "";
 
   const conditions: SQL[] = [eq(listings.status, "published")];
   if (categoryId) conditions.push(eq(listings.categoryId, categoryId));
@@ -38,7 +56,11 @@ export default async function ListingsPage({
 
   const db = getDb();
   const allCategories = await db
-    .select({ id: categories.id, nameHe: categories.nameHe, nameEn: categories.nameEn })
+    .select({
+      id: categories.id,
+      nameHe: categories.nameHe,
+      nameEn: categories.nameEn,
+    })
     .from(categories);
 
   const results = await db
@@ -56,133 +78,161 @@ export default async function ListingsPage({
     .where(and(...conditions));
 
   const t = await getTranslations("listingsBrowse");
+  const tCommon = await getTranslations("common");
   const locale = await getLocale();
   const categoryName = (c: { nameHe: string; nameEn: string }) =>
     locale === "en" ? c.nameEn : c.nameHe;
 
+  // Current values as the forms/links should echo them (raw strings, so the
+  // URL round-trips exactly as the user typed it).
+  const str = (name: ParamName) =>
+    typeof params[name] === "string" ? (params[name] as string) : "";
+  const values: FilterValues = {
+    category: str("category"),
+    area: str("area"),
+    priceMin: str("priceMin"),
+    priceMax: str("priceMax"),
+    startDate: str("startDate"),
+    endDate: str("endDate"),
+  };
+
+  // Removable chips for everything except category (the chip row shows that).
+  const active: { key: string; label: string; href: string }[] = [];
+  if (area)
+    active.push({
+      key: "area",
+      label: area,
+      href: browseHref(values, { area: "" }),
+    });
+  if (priceMin || priceMax) {
+    active.push({
+      key: "price",
+      label:
+        priceMin && priceMax
+          ? t("priceRange", {
+              min: formatPrice(priceMin),
+              max: formatPrice(priceMax),
+            })
+          : priceMin
+            ? t("priceFrom", { min: formatPrice(priceMin) })
+            : t("priceUpTo", { max: formatPrice(priceMax) }),
+      href: browseHref(values, { priceMin: "", priceMax: "" }),
+    });
+  }
+  const { startDate, endDate } = values;
+  if (startDate || endDate) {
+    active.push({
+      key: "dates",
+      label:
+        startDate && endDate
+          ? formatDateRange(startDate, endDate, locale)
+          : startDate
+            ? t("dateFrom", { date: formatDate(startDate, locale) })
+            : t("dateUntil", { date: formatDate(endDate, locale) }),
+      href: browseHref(values, { startDate: "", endDate: "" }),
+    });
+  }
+  const anyFilter = active.length > 0 || Boolean(values.category);
+
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-
-      <form
-        method="get"
-        className="flex w-full max-w-3xl flex-col gap-4 rounded-lg border border-border bg-surface-muted p-4"
-      >
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="flex min-w-40 flex-1 flex-col gap-1">
-            <Label htmlFor="category">{t("filters.category")}</Label>
-            <Select id="category" name="category" defaultValue={params.category ?? ""}>
-              <option value="">{t("filters.allCategories")}</option>
-              {allCategories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {categoryName(c)}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="flex min-w-40 flex-1 flex-col gap-1">
-            <Label htmlFor="area">{t("filters.area")}</Label>
-            <Input id="area" name="area" defaultValue={params.area ?? ""} />
-          </div>
-          <div className="flex gap-2">
-            <div className="flex w-28 flex-col gap-1">
-              <Label htmlFor="priceMin">{t("filters.priceMin")}</Label>
-              <Input
-                id="priceMin"
-                name="priceMin"
-                type="number"
-                min="0"
-                inputMode="decimal"
-                defaultValue={params.priceMin ?? ""}
-              />
-            </div>
-            <div className="flex w-28 flex-col gap-1">
-              <Label htmlFor="priceMax">{t("filters.priceMax")}</Label>
-              <Input
-                id="priceMax"
-                name="priceMax"
-                type="number"
-                min="0"
-                inputMode="decimal"
-                defaultValue={params.priceMax ?? ""}
-              />
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <div className="flex w-36 flex-col gap-1">
-              <Label htmlFor="startDate">{t("filters.startDate")}</Label>
-              <Input
-                id="startDate"
-                name="startDate"
-                type="date"
-                title={t("filters.availabilityTitle")}
-                defaultValue={params.startDate ?? ""}
-              />
-            </div>
-            <div className="flex w-36 flex-col gap-1">
-              <Label htmlFor="endDate">{t("filters.endDate")}</Label>
-              <Input
-                id="endDate"
-                name="endDate"
-                type="date"
-                title={t("filters.availabilityTitle")}
-                defaultValue={params.endDate ?? ""}
-              />
-            </div>
-          </div>
-          <Button type="submit">
-            <Search className="h-4 w-4" strokeWidth={1.5} />
-            {t("filters.submit")}
-          </Button>
+    <main className="flex flex-1 flex-col pb-16">
+      <Container className="flex flex-col gap-6 pt-6 sm:pt-8">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <CategoryChips
+            label={t("categoriesLabel")}
+            className="flex-1"
+            items={[
+              {
+                href: browseHref(values, { category: "" }),
+                label: t("allChip"),
+                active: !values.category,
+              },
+              ...allCategories.map((c) => ({
+                href: browseHref(values, { category: String(c.id) }),
+                label: categoryName(c),
+                active: values.category === String(c.id),
+              })),
+            ]}
+          />
+          <span
+            aria-hidden
+            className="hidden h-8 w-px shrink-0 bg-border sm:block"
+          />
+          <ListingFilters
+            values={values}
+            activeCount={active.length}
+            clearHref={browseHref(values, {
+              area: "",
+              priceMin: "",
+              priceMax: "",
+              startDate: "",
+              endDate: "",
+            })}
+          />
         </div>
-        <p className="text-xs text-muted-foreground">{t("availabilityNote")}</p>
-      </form>
 
-      {results.length === 0 ? (
-        <div className="flex w-full max-w-3xl flex-col items-center gap-2 rounded-lg border border-dashed border-border bg-surface p-10 text-center">
-          <SearchX className="h-8 w-8 text-muted-foreground" strokeWidth={1.5} />
-          <p className="font-medium text-foreground">{t("empty")}</p>
-          <p className="text-sm text-muted-foreground">{t("emptyHint")}</p>
-        </div>
-      ) : (
-        <ul className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
-          {results.map((listing) => (
-            <li
-              key={listing.id}
-              className="overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-foreground/30"
+        <div className="flex flex-col gap-3">
+          <h1 className="text-lg font-semibold text-foreground sm:text-xl">
+            {t("resultCount", { count: results.length })}
+          </h1>
+          {active.length > 0 && (
+            <ul
+              aria-label={t("activeFiltersLabel")}
+              className="flex flex-wrap gap-2"
             >
-              <Link href={`/listings/${listing.id}`} className="flex flex-col">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
-                  {listing.photos[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- public storage URL
-                    <img
-                      src={listing.photos[0]}
-                      alt=""
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <ImageOff className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
-                    </div>
-                  )}
-                </div>
-                <div className="flex flex-col gap-1 p-4">
-                  {/* title is user-generated content — rendered exactly as authored, never translated */}
-                  <span className="font-medium text-foreground">{listing.title}</span>
-                  <span className="text-sm text-muted-foreground">
-                    {locale === "en" ? listing.categoryNameEn : listing.categoryNameHe} ·{" "}
-                    {listing.locationArea}
-                  </span>
-                  <span className="text-lg font-semibold tabular-nums text-foreground">
-                    ₪{formatPrice(listing.pricePerDay)}{" "}
-                    <span className="text-sm font-normal text-muted-foreground">{t("perDay")}</span>
-                  </span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+              {active.map((f) => (
+                <li key={f.key}>
+                  <Link
+                    href={f.href}
+                    aria-label={t("removeFilter", { label: f.label })}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full bg-surface-muted pe-2.5 ps-3.5 text-sm text-foreground transition-colors duration-150 hover:bg-border-subtle"
+                  >
+                    <span className="tabular-nums">{f.label}</span>
+                    <X size={14} strokeWidth={2} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {(startDate || endDate) && (
+            <p className="text-sm text-muted-foreground">
+              {t("availabilityNote")}
+            </p>
+          )}
+        </div>
+
+        {results.length === 0 ? (
+          <EmptyState
+            icon={SearchX}
+            title={t("empty")}
+            description={anyFilter ? t("emptyHint") : undefined}
+            actionHref={anyFilter ? "/listings" : undefined}
+            actionLabel={anyFilter ? t("clearAll") : undefined}
+            className="py-16"
+          />
+        ) : (
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {results.map((listing) => (
+              <li key={listing.id}>
+                {/* title is user-generated content — rendered exactly as authored, never translated */}
+                <ListingCard
+                  href={`/listings/${listing.id}`}
+                  title={listing.title}
+                  imageUrl={listing.photos[0] ?? null}
+                  subtitle={listing.locationArea}
+                  price={formatShekels(listing.pricePerDay)}
+                  perDayLabel={tCommon("perDay")}
+                  badge={
+                    locale === "en"
+                      ? listing.categoryNameEn
+                      : listing.categoryNameHe
+                  }
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Container>
     </main>
   );
 }

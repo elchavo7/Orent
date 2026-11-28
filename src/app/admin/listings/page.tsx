@@ -1,7 +1,13 @@
 import { eq } from "drizzle-orm";
+import { ListChecks } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { Container } from "@/components/ui/container";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
 import { getDb } from "@/lib/db";
+import { formatShekels } from "@/lib/format";
 import { listings } from "@/lib/schema";
 import { ApproveButton } from "./approve-button";
 
@@ -9,6 +15,7 @@ import { ApproveButton } from "./approve-button";
 // rows when settings.listing_moderation_enabled is on (toggled from
 // /admin/settings), but the page works regardless.
 export default async function AdminListingsPage() {
+  const t = await getTranslations("admin.listings");
   const db = getDb();
   const draftListings = await db
     .select({
@@ -21,50 +28,53 @@ export default async function AdminListingsPage() {
     .from(listings)
     .where(eq(listings.status, "draft"));
 
-  return (
-    <main className="flex flex-1 flex-col gap-6 p-6 md:p-10">
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-semibold">ניהול מודעות</h1>
-          <p className="text-sm text-muted-foreground">
-            הפעלה/כיבוי של אישור מודעות ב־
-            <Link href="/admin/settings" className="text-accent hover:underline">
-              הגדרות
-            </Link>
-          </p>
-        </div>
+  const settingsLink = (chunks: React.ReactNode) => (
+    <Link href="/admin/settings" className="text-foreground underline underline-offset-4 hover:text-accent">
+      {chunks}
+    </Link>
+  );
 
-        <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            מודעות בהמתנה לאישור {draftListings.length > 0 && `(${draftListings.length})`}
-          </h2>
-          {draftListings.length === 0 ? (
-            <p className="rounded-md border border-border bg-surface p-4 text-sm text-muted-foreground">
-              אין מודעות בהמתנה.
-            </p>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {draftListings.map((l) => (
-                <li
-                  key={l.id}
-                  className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-foreground">{l.title}</span>
-                      <Badge tone="warning">ממתינה לאישור</Badge>
-                    </div>
-                    <span className="text-sm tabular-nums text-muted-foreground">
-                      {l.locationArea} · ₪{l.pricePerDay}/יום
-                    </span>
+  return (
+    <Container className="flex flex-col gap-8 py-8 sm:py-10">
+      <PageHeader title={t("title")} description={t.rich("description", { link: settingsLink })} />
+
+      <section className="flex max-w-3xl flex-col gap-4">
+        <h2 className="text-xl font-semibold text-foreground">
+          {t("queueTitle")}{" "}
+          <span className="font-normal text-muted-foreground tabular-nums">({draftListings.length})</span>
+        </h2>
+        {draftListings.length === 0 ? (
+          <EmptyState icon={ListChecks} title={t("emptyTitle")} description={t("emptyBody")} />
+        ) : (
+          <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border">
+            {draftListings.map((l) => (
+              <li
+                key={l.id}
+                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div className="flex min-w-0 flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`/listings/${l.id}`}
+                      className="font-semibold text-foreground hover:underline"
+                    >
+                      {l.title}
+                    </Link>
+                    <Badge tone="warning">{t("pendingBadge")}</Badge>
                   </div>
-                  <ApproveButton listingId={l.id} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
-    </main>
+                  <span className="text-sm text-muted-foreground">
+                    {l.locationArea} ·{" "}
+                    <span className="tabular-nums">
+                      {t("pricePerDay", { price: formatShekels(l.pricePerDay) })}
+                    </span>
+                  </span>
+                </div>
+                <ApproveButton listingId={l.id} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </Container>
   );
 }

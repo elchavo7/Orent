@@ -1,9 +1,13 @@
+import { eq } from "drizzle-orm";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Alert } from "@/components/ui/alert";
+import { Container } from "@/components/ui/container";
+import { PageHeader } from "@/components/ui/page-header";
 import { requirePhoneVerified } from "@/lib/auth/guards";
 import type { CategorySchemaDefinition } from "@/lib/categories";
 import { getDb } from "@/lib/db";
-import { categories } from "@/lib/schema";
+import { categories, settings } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
 import { ListingForm } from "./listing-form";
 
@@ -16,10 +20,10 @@ export default async function NewListingPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/sign-in");
+  if (!user) redirect("/sign-in?next=%2Flistings%2Fnew");
 
   const verified = await requirePhoneVerified(user.id);
-  if (!verified) redirect("/onboarding/phone");
+  if (!verified) redirect("/onboarding/phone?next=%2Flistings%2Fnew");
 
   const db = getDb();
   const rows = await db
@@ -35,12 +39,21 @@ export default async function NewListingPage() {
     schemaDefinition: row.schemaDefinition as CategorySchemaDefinition,
   }));
 
+  // Read-only: tells the owner up front if publishing goes to review first
+  // (createListing decides the actual status from the same setting).
+  const [settingsRow] = await db
+    .select({ moderation: settings.listingModerationEnabled })
+    .from(settings)
+    .where(eq(settings.id, 1))
+    .limit(1);
+
   const t = await getTranslations("listingsNew");
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-16">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+    <Container size="narrow" className="flex flex-col gap-8 pt-8 sm:pt-12">
+      <PageHeader title={t("title")} description={t("subtitle")} />
+      {settingsRow?.moderation && <Alert tone="info">{t("moderationNote")}</Alert>}
       <ListingForm categories={cats} />
-    </main>
+    </Container>
   );
 }

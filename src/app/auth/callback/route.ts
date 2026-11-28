@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { DEFAULT_NEXT, safeNext, withNext } from "@/app/(auth)/safe-next";
 import { ensureUserRow } from "@/lib/auth/ensure-user";
 import { createClient } from "@/lib/supabase/server";
 
@@ -7,7 +8,8 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/account";
+  const requestedNext = safeNext(searchParams.get("next"));
+  const next = requestedNext ?? DEFAULT_NEXT;
 
   if (code) {
     const supabase = await createClient();
@@ -18,5 +20,7 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/sign-in?error=auth_callback_failed`);
+  return NextResponse.redirect(
+    `${origin}${withNext("/sign-in?error=auth_callback_failed", requestedNext)}`,
+  );
 }

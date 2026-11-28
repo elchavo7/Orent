@@ -1,23 +1,31 @@
 import { avg, count, eq, sql } from "drizzle-orm";
-import { ImageOff, ShieldAlert } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment } from "react";
+import { withNext } from "@/app/(auth)/safe-next";
 import { requirePhoneVerified } from "@/lib/auth/guards";
-import { buttonClassName } from "@/components/ui/button";
-import { RatingStars } from "@/components/ui/rating-stars";
+import { Container } from "@/components/ui/container";
+import { Divider } from "@/components/ui/divider";
+import { GlyphAvatar } from "@/components/ui/glyph-avatar";
+import { RatingInline } from "@/components/ui/rating-stars";
+import type { CategorySchemaDefinition } from "@/lib/categories";
 import { getDb } from "@/lib/db";
+import { formatShekels } from "@/lib/format";
 import { categories, listings, reviews } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
-import { RequestBookingForm } from "./request-booking-form";
+import { BookingPanel, type BookingState } from "./booking-panel";
+import { PhotoGallery } from "./photo-gallery";
 
-// Drops trailing ".00" for whole numbers but keeps cents otherwise, so ₪
-// amounts read consistently with the browse grid.
-function formatPrice(value: string | number): string {
-  const n = typeof value === "string" ? Number(value) : value;
-  return Number.isInteger(n) ? String(n) : n.toFixed(2);
+// Today in Israel as YYYY-MM-DD — only a UI `min` for the date pickers; the
+// server action does its own validation.
+function israelToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+  }).format(new Date());
 }
+
+const sectionTitle = "text-xl font-semibold text-foreground sm:text-[1.375rem]";
 
 // Public listing detail. Critical: the select below must never include
 // listings.locationExact — that column is private until a booking is
@@ -75,101 +83,229 @@ export default async function ListingDetailPage({
 
   const t = await getTranslations("listingsDetail");
   const locale = await getLocale();
-  const categoryName = locale === "en" ? listing.categoryNameEn : listing.categoryNameHe;
+  const categoryName =
+    locale === "en" ? listing.categoryNameEn : listing.categoryNameHe;
 
-  const fields = (listing.schemaDefinition as { fields: { key: string; label: string }[] }).fields;
-  const attributes = listing.attributes as Record<string, string | number | boolean>;
+  const fields = (listing.schemaDefinition as CategorySchemaDefinition).fields;
+  const attributes = listing.attributes as Record<
+    string,
+    string | number | boolean
+  >;
   const visibleFields = fields.filter((f) => attributes[f.key] !== undefined);
+  const displayValue = (v: string | number | boolean) =>
+    typeof v === "boolean" ? (v ? t("yes") : t("no")) : String(v);
+
+  // Same decision chain as before, now just named.
+  const bookingState: BookingState =
+    listing.status !== "published"
+      ? "notBookable"
+      : !user
+        ? "signIn"
+        : listing.ownerId === user.id
+          ? "own"
+          : !phoneVerified
+            ? "verifyPhone"
+            : "form";
+  const returnTo = `/listings/${listing.id}`;
+
+  const hasReviews = ownerRating.total > 0;
+  const average = Number(ownerRating.average);
+  const deposit = Number(listing.depositAmount);
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-4 p-16">
-      {/* title/description are user-generated content — rendered exactly as authored, never translated */}
-      <h1 className="text-2xl font-semibold">{listing.title}</h1>
-      <p className="text-sm text-muted-foreground">
-        {categoryName} · {listing.locationArea}
-      </p>
-      <Link
-        href={`/users/${listing.ownerId}`}
-        className="flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline"
-      >
-        {ownerRating.total > 0 ? (
-          <>
-            <RatingStars rating={Number(ownerRating.average)} size={14} />
-            <span>
-              {t("ownerRating", { rating: Number(ownerRating.average).toFixed(1), count: ownerRating.total })}
-            </span>
-          </>
-        ) : (
-          <span>{t("ownerNoReviews")}</span>
-        )}
-      </Link>
-
-      {listing.photos.length > 0 ? (
-        <div className="flex w-full max-w-md flex-wrap gap-2">
-          {listing.photos.map((url) => (
-            // eslint-disable-next-line @next/next/no-img-element -- public storage URL
-            <img
-              key={url}
-              src={url}
-              alt=""
-              className="h-48 w-48 rounded-md border border-border object-cover"
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="flex h-48 w-48 items-center justify-center rounded-md border border-border bg-surface-muted">
-          <ImageOff className="h-6 w-6 text-muted-foreground" strokeWidth={1.5} />
-        </div>
-      )}
-
-      <p className="max-w-md whitespace-pre-wrap text-foreground">{listing.description}</p>
-
-      <div className="flex w-full max-w-md flex-col gap-1">
-        <p className="text-lg font-semibold tabular-nums text-foreground">
-          {t("priceLine", { price: formatPrice(listing.pricePerDay), days: listing.minRentalDays })}
-        </p>
-        {Number(listing.depositAmount) > 0 && (
-          <p className="text-sm tabular-nums text-muted-foreground">
-            {t("deposit", { amount: formatPrice(listing.depositAmount) })}
+    <main className="flex flex-1 flex-col pb-16">
+      <Container className="flex flex-col gap-6 pt-0 lg:pt-8">
+        {/* Mobile: gallery first, edge to edge (like Airbnb). Desktop: title first. */}
+        <div className="order-2 flex flex-col gap-2 lg:order-1">
+          {/* title/description are user-generated content — rendered exactly as authored, never translated */}
+          <h1 className="text-[1.625rem] font-semibold tracking-tight text-foreground sm:text-[2rem]">
+            {listing.title}
+          </h1>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+            <span>{categoryName}</span>
+            <span aria-hidden>·</span>
+            <span>{listing.locationArea}</span>
+            {hasReviews && (
+              <>
+                <span aria-hidden>·</span>
+                <Link
+                  href={`/users/${listing.ownerId}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  <RatingInline
+                    rating={average}
+                    count={ownerRating.total}
+                    label={t("ownerRatingLabel", {
+                      rating: average.toFixed(1),
+                      count: ownerRating.total,
+                    })}
+                  />
+                </Link>
+              </>
+            )}
           </p>
-        )}
-      </div>
-
-      {/* field labels are category-schema chrome authored in Hebrew at seed time (see CLAUDE.md
-          Phase 1) — left as-authored, not run through the message catalog; attribute VALUES are
-          whatever the listing owner entered and must never be treated as translatable either. */}
-      {visibleFields.length > 0 && (
-        <dl className="grid w-full max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-lg border border-border bg-surface p-4 text-sm">
-          {visibleFields.map((f) => (
-            <Fragment key={f.key}>
-              <dt className="text-muted-foreground">{f.label}</dt>
-              <dd className="font-medium text-foreground">{String(attributes[f.key])}</dd>
-            </Fragment>
-          ))}
-        </dl>
-      )}
-
-      {listing.status !== "published" ? null : !user ? (
-        <Link href="/sign-in" className={buttonClassName("primary", "w-full max-w-md")}>
-          {t("signInToBook")}
-        </Link>
-      ) : listing.ownerId === user.id ? (
-        <p className="w-full max-w-md rounded-md border border-border bg-surface-muted px-4 py-3 text-sm text-muted-foreground">
-          {t("ownListing")}
-        </p>
-      ) : !phoneVerified ? (
-        <Link
-          href="/onboarding/phone"
-          className="flex w-full max-w-md items-center gap-2 rounded-md border border-warning/30 bg-warning-muted px-4 py-3 text-sm font-medium text-warning transition-colors hover:bg-warning/20"
-        >
-          <ShieldAlert className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-          {t("verifyPhonePrompt")}
-        </Link>
-      ) : (
-        <div className="w-full max-w-md rounded-lg border border-border bg-surface p-4">
-          <RequestBookingForm listingId={listing.id} />
         </div>
-      )}
+
+        <div className="order-1 lg:order-2">
+          <PhotoGallery photos={listing.photos} title={listing.title} />
+        </div>
+
+        <div className="order-3 grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 xl:gap-24">
+          <div className="flex min-w-0 flex-col">
+            <Link
+              href={`/users/${listing.ownerId}`}
+              className="group -mx-3 flex items-center gap-4 rounded-xl px-3 py-2 transition-colors hover:bg-surface-muted"
+            >
+              <GlyphAvatar size="lg" />
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="font-semibold text-foreground">
+                  {t("ownerLabel")}
+                </span>
+                {hasReviews ? (
+                  <RatingInline
+                    rating={average}
+                    count={ownerRating.total}
+                    label={t("ownerRatingLabel", {
+                      rating: average.toFixed(1),
+                      count: ownerRating.total,
+                    })}
+                  />
+                ) : (
+                  <span className="text-sm text-muted-foreground">
+                    {t("noReviews")}
+                  </span>
+                )}
+              </span>
+              <span className="flex items-center gap-1 text-sm font-medium text-foreground">
+                <span className="hidden sm:inline">{t("viewProfile")}</span>
+                <ChevronRight
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden
+                  className="rtl:-scale-x-100"
+                />
+              </span>
+            </Link>
+
+            <Divider spacing="lg" />
+
+            <dl className="grid grid-cols-3 gap-4">
+              <Fact
+                label={t("factMinDays")}
+                value={t("minDaysValue", { days: listing.minRentalDays })}
+              />
+              <Fact
+                label={t("factDeposit")}
+                value={
+                  deposit > 0 ? formatShekels(deposit) : t("noDepositShort")
+                }
+              />
+              <Fact label={t("factArea")} value={listing.locationArea} />
+            </dl>
+
+            <Divider spacing="lg" />
+
+            <section
+              aria-labelledby="about-heading"
+              className="flex flex-col gap-4"
+            >
+              <h2 id="about-heading" className={sectionTitle}>
+                {t("aboutTitle")}
+              </h2>
+              <p className="max-w-[68ch] whitespace-pre-wrap text-base leading-relaxed text-foreground">
+                {listing.description}
+              </p>
+            </section>
+
+            {/* field labels are category-schema chrome authored in Hebrew at seed time (see CLAUDE.md
+                Phase 1) — left as-authored, not run through the message catalog; attribute VALUES are
+                whatever the listing owner entered and must never be treated as translatable either. */}
+            {visibleFields.length > 0 && (
+              <>
+                <Divider spacing="lg" />
+                <section
+                  aria-labelledby="details-heading"
+                  className="flex flex-col gap-4"
+                >
+                  <h2 id="details-heading" className={sectionTitle}>
+                    {t("detailsTitle")}
+                  </h2>
+                  <dl className="grid gap-x-8 sm:grid-cols-2">
+                    {visibleFields.map((f) => (
+                      <div
+                        key={f.key}
+                        className="flex items-baseline justify-between gap-4 border-b border-border-subtle py-3"
+                      >
+                        <dt className="text-muted-foreground">{f.label}</dt>
+                        <dd className="text-end font-medium text-foreground">
+                          {displayValue(attributes[f.key])}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              </>
+            )}
+
+            <Divider spacing="lg" />
+
+            <section
+              aria-labelledby="how-heading"
+              className="flex flex-col gap-5"
+            >
+              <h2 id="how-heading" className={sectionTitle}>
+                {t("howItWorksTitle")}
+              </h2>
+              <ol className="grid gap-5 sm:grid-cols-2">
+                {(["step1", "step2", "step3", "step4"] as const).map(
+                  (step, i) => (
+                    <li key={step} className="flex gap-3">
+                      <span
+                        aria-hidden
+                        className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border text-sm font-semibold tabular-nums text-foreground"
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="flex flex-col gap-0.5">
+                        <span className="font-medium text-foreground">
+                          {t(`howItWorks.${step}Title`)}
+                        </span>
+                        <span className="text-sm text-muted-foreground">
+                          {t(`howItWorks.${step}Body`)}
+                        </span>
+                      </span>
+                    </li>
+                  ),
+                )}
+              </ol>
+            </section>
+          </div>
+
+          <aside aria-label={t("bookingAside")}>
+            <BookingPanel
+              state={bookingState}
+              listingId={listing.id}
+              pricePerDay={listing.pricePerDay}
+              minRentalDays={listing.minRentalDays}
+              depositAmount={listing.depositAmount}
+              today={israelToday()}
+              signInHref={withNext("/sign-in", returnTo)}
+              verifyHref={withNext("/onboarding/phone", returnTo)}
+            />
+          </aside>
+        </div>
+      </Container>
     </main>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="truncate font-semibold tabular-nums text-foreground">
+        {value}
+      </dd>
+    </div>
   );
 }

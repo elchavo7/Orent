@@ -3,10 +3,9 @@
 import { clsx } from "clsx";
 import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { FieldError, Label, Textarea } from "@/components/ui/input";
+import { Label, Textarea } from "@/components/ui/input";
+import { ActionDialog } from "./action-dialog";
 import { submitReview } from "./review-actions";
 
 // Clickable 1-5 star picker — reuses the same filled/outline star look as
@@ -25,12 +24,13 @@ function StarPicker({ value, onChange }: { value: number; onChange: (n: number) 
           aria-checked={value === n}
           aria-label={t("starLabel", { n })}
           onClick={() => onChange(n)}
-          className="rounded-sm p-0.5 transition-colors hover:bg-surface-muted"
+          className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-surface-muted"
         >
           <Star
-            size={22}
+            size={28}
             strokeWidth={1.5}
-            className={clsx(n <= value ? "fill-accent text-accent" : "fill-none text-border")}
+            aria-hidden
+            className={clsx(n <= value ? "fill-accent text-accent" : "fill-none text-border-strong")}
           />
         </button>
       ))}
@@ -42,34 +42,31 @@ function StarPicker({ value, onChange }: { value: number; onChange: (n: number) 
 // rating 1-5 + optional comment about the other party.
 export function ReviewForm({ bookingId }: { bookingId: string }) {
   const t = useTranslations("bookings.review");
-  const router = useRouter();
   const commentId = useId();
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    const result = await submitReview(bookingId, rating, comment);
-    setLoading(false);
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-    router.refresh();
-  }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1.5">
+    <ActionDialog
+      triggerLabel={t("trigger")}
+      triggerVariant="primary"
+      title={t("dialogTitle")}
+      description={t("dialogBody")}
+      submitLabel={t("submit")}
+      onOpen={() => {
+        setRating(5);
+        setComment("");
+      }}
+      onSubmit={async () => {
+        const result = await submitReview(bookingId, rating, comment);
+        return result.ok ? null : result.error;
+      }}
+    >
+      <div className="flex flex-col gap-2">
         <Label>{t("ratingLabel")}</Label>
         <StarPicker value={rating} onChange={setRating} />
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Label htmlFor={commentId}>{t("commentLabel")}</Label>
         <Textarea
           id={commentId}
@@ -78,10 +75,6 @@ export function ReviewForm({ bookingId }: { bookingId: string }) {
           onChange={(e) => setComment(e.target.value)}
         />
       </div>
-      <Button type="submit" variant="primary" disabled={loading} className="self-start">
-        {t("submit")}
-      </Button>
-      <FieldError>{error}</FieldError>
-    </form>
+    </ActionDialog>
   );
 }

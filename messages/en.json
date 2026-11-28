@@ -1,5 +1,10 @@
 {
   "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "back": "Back",
+    "perDay": "/ day",
+    "loading": "Loading…",
     "errors": {
       "reauth": "Please sign in again",
       "bookingNotFound": "Booking not found",
@@ -7,31 +12,92 @@
     }
   },
   "home": {
+    "heroTitle": "Rent almost anything from people nearby",
     "tagline": "Rent items from people near you, or list your own to rent out.",
-    "browseListings": "Browse Listings",
-    "listYourItem": "List Your Item",
-    "signIn": "Sign In",
-    "signUp": "Sign Up"
+    "categoriesLabel": "Categories",
+    "recentTitle": "Recently listed",
+    "showAll": "Show all",
+    "emptyTitle": "No listings yet",
+    "emptyBody": "Be the first to list an item for rent.",
+    "listCtaTitle": "Got something sitting idle?",
+    "listCtaBody": "List it for rent and earn from it while you're not using it.",
+    "listYourItem": "List your item"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may be wrong, or the listing may no longer exist.",
+    "action": "Browse listings",
+    "home": "Go home"
+  },
+  "footer": {
+    "copyright": "© {year} O Rent",
+    "navLabel": "Legal",
+    "terms": "Terms of Service",
+    "rentalAgreement": "Rental Agreement"
+  },
+  "nav": {
+    "home": "O Rent home",
+    "listYourItem": "List your item",
+    "listItem": "List an item",
+    "menuLabel": "Account menu",
+    "languageLabel": "Language",
+    "currentLanguage": "(current language)",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "myBookings": "My bookings",
+    "account": "Account",
+    "admin": "Admin",
+    "signOut": "Sign out",
+    "search": {
+      "label": "Search items",
+      "categoryLabel": "Category",
+      "anyCategory": "All categories",
+      "areaLabel": "Area",
+      "areaPlaceholder": "Search by city",
+      "startDate": "From",
+      "endDate": "To",
+      "addDate": "Add date",
+      "datesNote": "Date filtering isn't active yet — all items are shown for now.",
+      "submit": "Search",
+      "trigger": "Search by city or category",
+      "dialogTitle": "Search"
+    }
   },
   "auth": {
     "emailLabel": "Email",
     "passwordLabel": "Password",
     "googleButton": "Continue with Google",
     "signIn": {
-      "title": "Sign In",
-      "submit": "Sign In",
-      "submitPending": "Signing in…"
+      "title": "Sign in",
+      "submit": "Sign in",
+      "submitPending": "Signing in…",
+      "subtitle": "Welcome back to O Rent"
     },
     "signUp": {
-      "title": "Sign Up",
-      "submit": "Sign Up",
+      "title": "Sign up",
+      "submit": "Sign up",
       "submitPending": "Signing up…",
       "consent": "By signing up, I agree to the <terms>Terms of Service</terms> and the <agreement>Rental Agreement</agreement>.",
-      "confirmEmailNotice": "A confirmation email has been sent — please confirm your address to continue."
+      "confirmEmailNotice": "A confirmation email has been sent — please confirm your address to continue.",
+      "subtitle": "One account to rent and to lend",
+      "confirmEmailTitle": "Almost there — check your email"
+    },
+    "or": "or",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordHint": "At least {min} characters",
+    "callbackFailed": "We couldn't finish signing you in. Please try again.",
+    "errors": {
+      "emailRequired": "Enter your email",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Enter your password",
+      "passwordTooShort": "Password must be at least {min} characters"
     }
   },
   "account": {
-    "title": "My Account",
+    "title": "My account",
     "verificationHeading": "Verification",
     "phoneLinkLabel": "Phone verification",
     "idPhotoLinkLabel": "ID photo",
@@ -39,22 +105,54 @@
     "statusNotVerified": "Not verified",
     "idStatusPending": "Under review",
     "idStatusNotUploaded": "Not uploaded",
-    "signOut": "Sign Out"
+    "signOut": "Sign out",
+    "progress": "{done} of {total} done",
+    "progressTitle": "Finish verifying to rent and lend",
+    "progressBody": "A verified phone is required to book or list. An ID photo helps build trust.",
+    "verifyPhoneCta": "Verify phone",
+    "uploadIdCta": "Upload ID photo",
+    "phoneTodoHint": "One-time code by SMS",
+    "phoneDoneHint": "You can book and list",
+    "idTodoHint": "Reviewed manually by our team",
+    "idPendingHint": "Received, awaiting review",
+    "idDoneHint": "Identity verified",
+    "shortcutsHeading": "Shortcuts",
+    "myBookings": "My bookings",
+    "myBookingsHint": "Rentals and requests on your items",
+    "listItem": "List an item",
+    "listItemHint": "A new listing in a few minutes",
+    "publicProfile": "Public profile",
+    "publicProfileHint": "How others see you",
+    "admin": "Admin",
+    "adminHint": "Settings, verifications and disputes"
   },
   "onboardingPhone": {
-    "title": "Phone Verification",
+    "title": "Verify your phone",
     "verifiedMessage": "Phone {phone} is verified.",
     "phoneLabel": "Phone number",
     "phonePlaceholder": "+972501234567",
-    "sendCode": "Send Code",
+    "sendCode": "Send code",
     "sendCodePending": "Sending code…",
-    "codeSentTo": "Code sent to {phone}",
+    "codeSentTo": "We sent a code to <num>{phone}</num>",
     "codeLabel": "Verification code",
     "verify": "Verify",
     "verifyPending": "Verifying…",
     "errors": {
       "noVerifiedPhone": "No verified phone found in session"
-    }
+    },
+    "step": "Step 1 of 2",
+    "subtitle": "A verified phone is required to book and list. We'll text you a one-time code.",
+    "phoneHint": "Include the country code. Your number is shared only once a booking is confirmed.",
+    "changeNumber": "Change number",
+    "noCode": "Didn't get a code?",
+    "resend": "Resend",
+    "resendPending": "Sending…",
+    "resendIn": "Resend in {seconds}s",
+    "codeResent": "We sent you a new code.",
+    "verifiedTitle": "Your phone is verified",
+    "continue": "Continue",
+    "nextIdPhoto": "Next: ID photo",
+    "backToAccount": "Back to account"
   },
   "onboardingIdPhoto": {
     "title": "ID Photo",
@@ -68,41 +166,110 @@
       "reauth": "Please sign in again",
       "notSignedIn": "Not signed in",
       "invalidPath": "Invalid path"
-    }
+    },
+    "step": "Step 2 of 2",
+    "subtitle": "Take a clear photo of your ID with the details readable. Our team reviews it manually.",
+    "chooseFile": "Choose a photo",
+    "fileHint": "or drag an image file here",
+    "selectedAlt": "Preview of the selected photo",
+    "chooseAnother": "Choose another photo",
+    "uploadedHeading": "Your uploaded photo",
+    "reviewNote": "We'll update the status after manual review. You can replace the photo until it's reviewed.",
+    "verifiedNote": "Your identity is verified. Nothing else to do.",
+    "privacyNote": "Stored privately and seen only by our team for verification. Never shown to other users.",
+    "replace": "Replace photo",
+    "cancelReplace": "Cancel",
+    "backToAccount": "Back to account"
   },
   "listingsBrowse": {
     "title": "Listings",
     "filters": {
-      "category": "Category",
-      "allCategories": "All Categories",
       "area": "Area",
-      "priceMin": "Min Price",
-      "priceMax": "Max Price",
+      "priceMin": "Minimum (₪)",
+      "priceMax": "Maximum (₪)",
       "startDate": "From date",
       "endDate": "To date",
-      "availabilityTitle": "Availability — coming soon: no overlapping bookings to check against yet",
-      "submit": "Filter"
+      "availabilityTitle": "Availability — coming soon: no overlapping bookings to check against yet"
     },
     "availabilityNote": "Date filtering isn't active yet — availability checks against existing bookings will be enabled in a later phase.",
-    "empty": "No listings found.",
+    "empty": "No listings found",
     "emptyHint": "Try widening your search, or choosing a different category, area, or price.",
-    "perDay": "/ day"
+    "resultCount": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "categoriesLabel": "Categories",
+    "allChip": "All",
+    "filtersButton": "Filters",
+    "filtersTitle": "Filters",
+    "priceHeading": "Price per day",
+    "datesHeading": "Dates",
+    "clearFilters": "Clear",
+    "clearAll": "Clear all filters",
+    "showResults": "Show results",
+    "activeFiltersLabel": "Active filters",
+    "removeFilter": "Remove filter {label}",
+    "priceRange": "₪{min}–₪{max}",
+    "priceFrom": "From ₪{min}",
+    "priceUpTo": "Up to ₪{max}",
+    "dateFrom": "From {date}",
+    "dateUntil": "Until {date}"
   },
   "listingsDetail": {
-    "ownerRating": "{rating} ({count} reviews) · Owner",
-    "ownerNoReviews": "Owner · No reviews yet",
-    "priceLine": "₪{price} / day · minimum {days} days",
-    "deposit": "Deposit: ₪{amount}",
+    "ownerLabel": "Owner",
+    "viewProfile": "View profile",
+    "ownerRatingLabel": "Owner rated {rating} out of 5, {count, plural, one {# review} other {# reviews}}",
+    "noReviews": "No reviews yet",
+    "deposit": "Deposit ₪{amount}",
+    "noDeposit": "No deposit",
+    "noDepositShort": "None",
+    "minDays": "Minimum {days, plural, one {# day} other {# days}}",
+    "minDaysValue": "{days, plural, one {# day} other {# days}}",
+    "factMinDays": "Minimum rental",
+    "factDeposit": "Deposit",
+    "factArea": "Area",
+    "aboutTitle": "About this item",
+    "detailsTitle": "Details",
+    "yes": "Yes",
+    "no": "No",
+    "howItWorksTitle": "How it works",
+    "howItWorks": {
+      "step1Title": "Send a request",
+      "step1Body": "Pick your dates and send a booking request. You're not charged yet.",
+      "step2Title": "The owner approves",
+      "step2Body": "On approval the rental fee is charged and the deposit is held on your card — not charged.",
+      "step3Title": "Pickup",
+      "step3Body": "Once confirmed, you'll see the owner's phone and meeting point. You both confirm pickup in the app.",
+      "step4Title": "Return",
+      "step4Body": "Return the item and confirm the return. The deposit is released after the inspection window."
+    },
+    "photoAlt": "{title} — photo {n} of {total}",
+    "noPhotos": "No photos for this item",
+    "photosTitle": "All photos",
+    "showAllPhotos": "Show all {count} photos",
+    "bookingAside": "Booking",
+    "bookTitle": "Request a booking",
+    "bookCta": "Check price & book",
     "signInToBook": "Sign in to book",
+    "signInHint": "You'll come right back to this listing after signing in.",
     "ownListing": "This is your listing",
-    "verifyPhonePrompt": "Verify your phone number before booking"
+    "verifyPhonePrompt": "Verify your phone number to book. It takes less than a minute.",
+    "verifyPhoneAction": "Verify phone",
+    "notBookable": "This listing isn't available for booking right now — it may be pending review.",
+    "notBookableShort": "Not available"
   },
   "bookingRequest": {
-    "heading": "Request a booking",
-    "startDateLabel": "From date",
-    "endDateLabel": "To date",
+    "heading": "Rental dates",
+    "startDateLabel": "Pickup",
+    "endDateLabel": "Return",
     "submit": "Send booking request",
-    "success": "Your booking request was sent. You can track it on the <link>My Bookings</link> page.",
+    "noChargeYet": "You won't be charged until the owner approves.",
+    "summaryDays": "₪{price} × {days, plural, one {# day} other {# days}}",
+    "minApplied": "The minimum rental is {days, plural, one {# day} other {# days}}.",
+    "depositHold": "Deposit (held, not charged)",
+    "total": "Total",
+    "datesLabel": "Dates",
+    "successTitle": "Booking request sent",
+    "successBody": "You can follow its status on My bookings.",
+    "viewBookings": "View my bookings",
+    "keepBrowsing": "Keep browsing",
     "errors": {
       "verifyPhone": "Verify your phone number before booking",
       "missingDates": "Please choose rental dates",
@@ -112,10 +279,16 @@
     }
   },
   "listingsNew": {
-    "title": "New Listing",
+    "title": "New listing",
     "sections": {
       "details": "Listing details",
-      "categoryFields": "Category details"
+      "categoryFields": "Category details",
+      "category": "Category",
+      "categoryHint": "The category decides which details we ask for.",
+      "basics": "Basics",
+      "photos": "Photos",
+      "pricing": "Price and deposit",
+      "location": "Location"
     },
     "fields": {
       "title": "Title",
@@ -126,10 +299,14 @@
       "depositAmount": "Deposit amount (₪)",
       "locationArea": "Area (public — city/neighborhood)",
       "locationExact": "Exact address / pickup point (private — revealed to renter only after booking is confirmed)",
-      "photos": "Photos"
+      "photos": "Photos",
+      "pricePerDayShort": "Price per day",
+      "depositAmountShort": "Deposit",
+      "locationAreaShort": "Area",
+      "locationExactShort": "Address or pickup point"
     },
     "selectPlaceholder": "Select",
-    "uploadingPhotos": "Uploading photos...",
+    "uploadingPhotos": "Uploading…",
     "submit": "Publish listing",
     "errors": {
       "verifyPhone": "Verify your phone number before creating a listing",
@@ -139,10 +316,80 @@
       "invalidPrice": "Invalid price per day",
       "invalidMinDays": "Invalid minimum rental days",
       "invalidDeposit": "Invalid deposit amount",
-      "invalidCategory": "Invalid category"
+      "invalidCategory": "Invalid category",
+      "requiredField": "This field is required",
+      "invalidNumber": "Enter a number"
+    },
+    "subtitle": "The clearer the details, the easier it is for renters to decide.",
+    "optional": "(optional)",
+    "currencyPrefix": "₪",
+    "addPhotos": "Add photos",
+    "photosCover": "Cover",
+    "photoAlt": "Photo {n}",
+    "removePhoto": "Remove photo {n}",
+    "photoCount": "{count, plural, one {# photo} other {# photos}}",
+    "errorSummary": "{count, plural, one {# field needs attention} other {# fields need attention}}",
+    "waitForUpload": "Waiting for photos to finish uploading…",
+    "moderationNote": "New listings are reviewed by our team before they go live.",
+    "helpers": {
+      "title": "Short and clear, e.g. \"Bosch hammer drill\"",
+      "description": "Condition, what's included, and anything to know before renting.",
+      "photos": "The first photo becomes the listing's cover.",
+      "photosDrop": "or drag them here. You can pick several at once.",
+      "deposit": "Held on the renter's card and released after return.",
+      "area": "Shown to everyone — city or neighborhood.",
+      "exact": "Private. Revealed to the renter only after you confirm the booking."
     }
   },
   "bookings": {
+    "title": "Bookings",
+    "description": "Everything you're renting and lending, in one place.",
+    "tabs": {
+      "label": "Booking type",
+      "renting": "Renting",
+      "lending": "Lending",
+      "withCount": "{label} · {count}"
+    },
+    "groups": {
+      "action": "Needs your action",
+      "active": "Upcoming & active",
+      "past": "Past",
+      "allCaughtUp": "Nothing needs your attention right now."
+    },
+    "row": {
+      "total": "total",
+      "deposit": "{amount} deposit"
+    },
+    "hints": {
+      "renter": {
+        "requested": "Request sent. Waiting for the owner to approve.",
+        "approved": "Approved. Your payment is processing.",
+        "returned": "If no damage claim is filed, your deposit is released when the review window ends.",
+        "disputed": "The O Rent team is reviewing a claim on this booking."
+      },
+      "lessor": {
+        "approved": "The renter's payment is processing.",
+        "returned": "Check the item. You can report damage until the review window ends.",
+        "disputed": "The O Rent team is reviewing the claim."
+      }
+    },
+    "empty": {
+      "rentingTitle": "You haven't rented anything yet",
+      "rentingBody": "Bookings you request show up here, with dates, status and pickup details.",
+      "lendingTitle": "No rental requests yet",
+      "lendingBody": "When someone asks to rent one of your items, the request shows up here for you to approve.",
+      "lendingCta": "List an item"
+    },
+    "dialogs": {
+      "cancelTitle": "Cancel booking",
+      "keepBooking": "Keep booking",
+      "pickupTitle": "Confirm pickup",
+      "pickupBody": "Confirm only once the item has changed hands. You can attach a photo of its condition for the record.",
+      "returnTitle": "Confirm return",
+      "returnBody": "Confirm only once the item is back. You can attach a photo of its condition for the record.",
+      "damageTitle": "Report damage",
+      "damageBody": "Attach a photo and a description of the damage. The O Rent team reviews the claim, and the deposit stays on hold until it's decided."
+    },
     "status": {
       "requested": "Awaiting approval",
       "approved": "Processing payment",
@@ -170,14 +417,16 @@
     "lessorCancelledCount": "You've cancelled {count} bookings as an owner.",
     "photoLabel": "Photo (optional)",
     "photoSelected": "Selected: {name}",
-  "coordination": {
-    "title": "Pickup coordination details",
-    "phone": "{party}'s phone: {phone}",
-    "location": "Meeting location: {location}",
-    "notProvided": "Not provided",
-    "renter": "Renter",
-    "owner": "Owner"
-  },
+    "coordination": {
+      "title": "Pickup coordination details",
+      "phone": "{party}'s phone: {phone}",
+      "location": "Meeting location: {location}",
+      "notProvided": "Not provided",
+      "renter": "Renter",
+      "owner": "Owner",
+      "phoneOf": "{party}'s phone:",
+      "meetingPoint": "Meeting point:"
+    },
     "approve": "Approve",
     "reject": "Reject",
     "cancelConfirm": "Cancel this booking? This may include a refund and ending the deposit hold.",
@@ -195,9 +444,15 @@
     },
     "lateReturn": {
       "button": "Report late return",
-      "prompt": "Additional details about the delay (optional):"
+      "prompt": "Additional details about the delay (optional):",
+      "dialogTitle": "Report a late return",
+      "dialogBody": "Your report goes to the O Rent team for review.",
+      "notesLabel": "More details (optional)"
     },
     "review": {
+      "trigger": "Leave a review",
+      "dialogTitle": "Review this rental",
+      "dialogBody": "Rate your experience with the other party. The rating appears on their profile.",
       "ratingLabel": "Rating",
       "starLabel": "{n} out of 5 stars",
       "commentLabel": "Comment",
@@ -223,9 +478,134 @@
   },
   "users": {
     "profile": {
-      "title": "User Rating",
-      "noReviews": "No reviews yet.",
-      "reviewCount": "{count} reviews"
+      "title": "Member profile",
+      "memberSince": "On O Rent since {date}",
+      "noReviews": "No reviews yet",
+      "noReviewsHint": "Reviews appear after a completed rental.",
+      "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+      "reviewsTitle": "Reviews",
+      "listingsTitle": "Items for rent",
+      "phoneVerified": "Phone verified",
+      "idVerified": "ID verified"
+    }
+  },
+  "admin": {
+    "nav": {
+      "label": "Admin navigation",
+      "settings": "Settings",
+      "listings": "Listings",
+      "verifications": "ID verification",
+      "disputes": "Claims & late returns",
+      "metrics": "Metrics"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Platform operating settings. Changes take effect as soon as you save.",
+      "groups": {
+        "money": {
+          "title": "Commission & timing",
+          "description": "What the platform charges, and when the cancellation and damage-claim windows close."
+        },
+        "moderation": {
+          "title": "Listing moderation"
+        },
+        "payments": {
+          "title": "Payments"
+        }
+      },
+      "commissionRate": "Platform commission (%)",
+      "cancellationCutoffHours": "Cancellation window (hours)",
+      "cancellationCutoffHint": "Hours before the rental starts up to which a renter's cancellation gets a full refund.",
+      "claimWindowHours": "Damage-claim window (hours)",
+      "claimWindowHint": "Hours after the return is confirmed during which the owner can report damage.",
+      "moderationToggle": "Approve listings before they go live",
+      "moderationHint": "When on, new listings wait for approval on the Listings page.",
+      "paymentMode": "Payment mode",
+      "paymentModeMock": "Simulated (mock)",
+      "paymentModeLive": "Real (live)",
+      "stubBadge": "stub",
+      "liveWarning": "Live payment mode isn't actually connected to Tranzila yet. The current implementation is a stub until the payment flow is confirmed with the vendor.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved."
+    },
+    "listings": {
+      "title": "Listings",
+      "description": "Turn listing approval on or off in <link>Settings</link>.",
+      "queueTitle": "Waiting for approval",
+      "pendingBadge": "Pending approval",
+      "pricePerDay": "{price} / day",
+      "emptyTitle": "No listings waiting",
+      "emptyBody": "New listings show up here while listing approval is on.",
+      "approve": "Approve listing",
+      "approving": "Approving…"
+    },
+    "verifications": {
+      "title": "ID verification",
+      "description": "Compare the ID photo with the user's details before approving.",
+      "queueTitle": "Waiting for verification",
+      "phoneLabel": "Phone",
+      "pendingBadge": "Pending verification",
+      "idPhotoAlt": "ID photo",
+      "openPhoto": "Open the ID photo at full size",
+      "noPhoto": "Photo unavailable",
+      "emptyTitle": "No pending requests",
+      "emptyBody": "New ID photos uploaded by users show up here.",
+      "approve": "Approve",
+      "approving": "Approving…"
+    },
+    "disputes": {
+      "title": "Claims & late returns",
+      "description": "Review the evidence and decide how much of the deposit to capture, if any.",
+      "queueTitle": "Open claims",
+      "triggers": {
+        "damage_claim_filed": "Damage claim",
+        "late_return_flagged": "Late return report"
+      },
+      "notesLabel": "Reporter's details",
+      "photoAlt": "Claim evidence",
+      "openPhoto": "Open the evidence photo at full size",
+      "emptyTitle": "No open claims",
+      "emptyBody": "Damage claims and late-return reports show up here for a decision.",
+      "resolve": {
+        "rentalFee": "Rental fee",
+        "deposit": "Deposit",
+        "commission": "Platform commission",
+        "captureLabel": "Amount to capture from deposit (₪)",
+        "captureHint": "0 releases the full deposit. Maximum {max}.",
+        "submit": "Confirm decision",
+        "saving": "Saving…"
+      }
+    },
+    "metrics": {
+      "title": "Metrics",
+      "description": "Pilot metrics, computed on every page load. Each number shows its formula underneath.",
+      "items": {
+        "available": {
+          "label": "Available items",
+          "formula": "count(listings) where status = 'published'"
+        },
+        "bookingRate": {
+          "label": "Booking rate from views",
+          "formula": "total booking requests (bookings) / total views (listings.view_count)"
+        },
+        "repeatRate": {
+          "label": "Repeat rental rate",
+          "formula": "Of renters with at least one completed booking, the share with more than one completed booking"
+        },
+        "avgValue": {
+          "label": "Average transaction value",
+          "formula": "avg(rental_fee) for completed bookings"
+        },
+        "cancellationRate": {
+          "label": "Cancellation rate",
+          "formula": "cancelled bookings / bookings not in requested (a bare request isn't a commitment)"
+        },
+        "netRevenue": {
+          "label": "Net revenue per transaction",
+          "formula": "avg(rental_fee * commission_rate_snapshot / 100) for completed bookings"
+        }
+      }
     }
   },
   "legal": {

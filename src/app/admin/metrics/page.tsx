@@ -1,11 +1,17 @@
 import { sql } from "drizzle-orm";
+import { getTranslations } from "next-intl/server";
+import { Card } from "@/components/ui/card";
+import { Container } from "@/components/ui/container";
+import { PageHeader } from "@/components/ui/page-header";
 import { getDb } from "@/lib/db";
+import { formatShekels } from "@/lib/format";
 
 // Pilot metrics (docs/v1-plan.md "Metrics" bullet): one-shot aggregate SQL
 // queries computed at page-load time, no analytics pipeline. Each number's
 // exact formula is shown next to it so it stays auditable without reading
 // this file.
 export default async function AdminMetricsPage() {
+  const t = await getTranslations("admin.metrics");
   const db = getDb();
 
   const [{ rows: availableRows }, { rows: viewRows }, { rows: repeatRows }, { rows: txRows }, { rows: cancelRows }] =
@@ -51,72 +57,39 @@ export default async function AdminMetricsPage() {
   const cancellationRate = cancelDenom > 0 ? cancelled / cancelDenom : null;
 
   const metrics = [
+    { key: "available", value: String(availableItems) },
+    { key: "bookingRate", value: formatPercent(bookingRateFromViews) },
+    { key: "repeatRate", value: formatPercent(repeatRentalFrequency) },
     {
-      label: "פריטים זמינים",
-      value: availableItems,
-      formula: "count(listings) כאשר status = 'published'",
+      key: "avgValue",
+      value: avgTransactionValue !== null ? formatShekels(avgTransactionValue) : "—",
     },
+    { key: "cancellationRate", value: formatPercent(cancellationRate) },
     {
-      label: "שיעור הזמנה מצפיות",
-      value: formatPercent(bookingRateFromViews),
-      formula: "סה״כ בקשות הזמנה (bookings) / סה״כ צפיות (listings.view_count)",
+      key: "netRevenue",
+      value: netRevenuePerTransaction !== null ? formatShekels(netRevenuePerTransaction) : "—",
     },
-    {
-      label: "שיעור שכירות חוזרת",
-      value: formatPercent(repeatRentalFrequency),
-      formula:
-        "מבין שוכרים עם לפחות הזמנה אחת completed, אחוז עם יותר מהזמנה אחת completed",
-    },
-    {
-      label: "ערך עסקה ממוצע",
-      value: avgTransactionValue !== null ? `₪${avgTransactionValue}` : "—",
-      formula: "avg(rental_fee) להזמנות במצב completed",
-    },
-    {
-      label: "שיעור ביטולים",
-      value: formatPercent(cancellationRate),
-      formula: "הזמנות cancelled / הזמנות שאינן requested (בקשה לבדה לא נחשבת מחויבות)",
-    },
-    {
-      label: "הכנסה נטו לעסקה",
-      value: netRevenuePerTransaction !== null ? `₪${netRevenuePerTransaction}` : "—",
-      formula: "avg(rental_fee * commission_rate_snapshot / 100) להזמנות במצב completed",
-    },
-  ];
+  ] as const;
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-6 md:p-10">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <h1 className="text-2xl font-semibold">מדדים</h1>
-        <div className="overflow-x-auto rounded-md border border-border bg-surface">
-          <table className="w-full min-w-150 border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-border text-start">
-                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">מדד</th>
-                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">ערך</th>
-                <th className="px-4 py-2.5 text-start font-medium text-muted-foreground">
-                  נוסחה
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {metrics.map((m, i) => (
-                <tr
-                  key={m.label}
-                  className={i < metrics.length - 1 ? "border-b border-border" : ""}
-                >
-                  <td className="px-4 py-3 font-medium text-foreground">{m.label}</td>
-                  <td className="px-4 py-3 tabular-nums font-medium text-foreground">
-                    {m.value}
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">{m.formula}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </main>
+    <Container className="flex flex-col gap-8 py-8 sm:py-10">
+      <PageHeader title={t("title")} description={t("description")} />
+      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {metrics.map((m) => (
+          <Card key={m.key} padding="md" className="flex flex-col gap-3">
+            <dt className="text-sm font-medium text-muted-foreground">{t(`items.${m.key}.label`)}</dt>
+            <dd className="flex flex-col gap-3">
+              <span className="text-[2rem] leading-none font-semibold tracking-tight tabular-nums text-foreground">
+                {m.value}
+              </span>
+              <span className="text-xs leading-relaxed text-muted-foreground">
+                {t(`items.${m.key}.formula`)}
+              </span>
+            </dd>
+          </Card>
+        ))}
+      </dl>
+    </Container>
   );
 }
 
