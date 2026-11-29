@@ -16,7 +16,7 @@ export async function SiteFooter() {
     // A page with a fixed mobile action bar marks it data-mobile-action-bar;
     // pad the footer so the bar never covers it (the bar is hidden from lg).
     <footer className="mt-auto border-t border-border bg-surface-muted [body:has([data-mobile-action-bar])_&]:pb-20 lg:[body:has([data-mobile-action-bar])_&]:pb-0">
-      <Container className="flex flex-col-reverse gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4">
+      <Container size="wide" className="flex flex-col-reverse gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-4">
         <div className="-ms-2.5">
           <LocaleSwitcher
             locale={locale === "en" ? "en" : "he"}

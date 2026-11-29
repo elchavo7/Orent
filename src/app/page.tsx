@@ -5,13 +5,15 @@ import Link from "next/link";
 import { buttonClassName } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ListingCard } from "@/components/ui/listing-card";
+import { LISTING_GRID, ListingCard } from "@/components/ui/listing-card";
+import type { CategorySchemaDefinition } from "@/lib/categories";
 import { getDb } from "@/lib/db";
+import { resolveIcon } from "@/lib/icons";
 import { formatShekels } from "@/lib/format";
 import { categories, listings } from "@/lib/schema";
-import { CategoryChips } from "./_components/category-chips";
+import { CategoryTabs } from "./_components/category-chips";
 
-const RECENT_LIMIT = 8;
+const RECENT_LIMIT = 12;
 
 // Entry point into the product, not a marketing page: categories to jump
 // into browse, the newest real listings, and one quiet prompt to list.
@@ -24,6 +26,7 @@ export default async function Home() {
       id: categories.id,
       nameHe: categories.nameHe,
       nameEn: categories.nameEn,
+      schemaDefinition: categories.schemaDefinition,
     })
     .from(categories);
 
@@ -50,7 +53,7 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col pb-16">
-      <Container className="flex flex-col gap-10 pt-10 sm:pt-12">
+      <Container size="wide" className="flex flex-col gap-10 pt-10 sm:pt-12">
         <div className="flex flex-col gap-6">
           <div className="flex max-w-2xl flex-col gap-2">
             <h1 className="text-[1.75rem] font-semibold tracking-tight text-foreground sm:text-[2rem]">
@@ -59,11 +62,12 @@ export default async function Home() {
             <p className="text-base text-muted-foreground">{t("tagline")}</p>
           </div>
           {allCategories.length > 0 && (
-            <CategoryChips
+            <CategoryTabs
               label={t("categoriesLabel")}
               items={allCategories.map((c) => ({
                 href: `/listings?category=${c.id}`,
                 label: name(c.nameHe, c.nameEn),
+                icon: resolveIcon((c.schemaDefinition as CategorySchemaDefinition).icon),
               }))}
             />
           )}
@@ -98,7 +102,7 @@ export default async function Home() {
               actionLabel={t("listYourItem")}
             />
           ) : (
-            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className={LISTING_GRID}>
               {recent.map((l) => (
                 <li key={l.id}>
                   {/* title is user-generated content — rendered exactly as authored, never translated */}

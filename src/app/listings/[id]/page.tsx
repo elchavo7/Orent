@@ -1,5 +1,5 @@
 import { avg, count, eq, sql } from "drizzle-orm";
-import { ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronRight, MapPin, ShieldCheck, type LucideIcon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,6 +10,7 @@ import { Divider } from "@/components/ui/divider";
 import { GlyphAvatar } from "@/components/ui/glyph-avatar";
 import { RatingInline } from "@/components/ui/rating-stars";
 import type { CategorySchemaDefinition } from "@/lib/categories";
+import { resolveIcon } from "@/lib/icons";
 import { getDb } from "@/lib/db";
 import { formatShekels } from "@/lib/format";
 import { categories, listings, reviews } from "@/lib/schema";
@@ -189,18 +190,20 @@ export default async function ListingDetailPage({
 
             <Divider spacing="lg" />
 
-            <dl className="grid grid-cols-3 gap-4">
+            <dl className="grid gap-5 sm:grid-cols-3 sm:gap-4">
               <Fact
+                icon={CalendarDays}
                 label={t("factMinDays")}
                 value={t("minDaysValue", { days: listing.minRentalDays })}
               />
               <Fact
+                icon={ShieldCheck}
                 label={t("factDeposit")}
                 value={
                   deposit > 0 ? formatShekels(deposit) : t("noDepositShort")
                 }
               />
-              <Fact label={t("factArea")} value={listing.locationArea} />
+              <Fact icon={MapPin} label={t("factArea")} value={listing.locationArea} />
             </dl>
 
             <Divider spacing="lg" />
@@ -230,18 +233,21 @@ export default async function ListingDetailPage({
                   <h2 id="details-heading" className={sectionTitle}>
                     {t("detailsTitle")}
                   </h2>
-                  <dl className="grid gap-x-8 sm:grid-cols-2">
-                    {visibleFields.map((f) => (
-                      <div
-                        key={f.key}
-                        className="flex items-baseline justify-between gap-4 border-b border-border-subtle py-3"
-                      >
-                        <dt className="text-muted-foreground">{f.label}</dt>
-                        <dd className="text-end font-medium text-foreground">
-                          {displayValue(attributes[f.key])}
-                        </dd>
-                      </div>
-                    ))}
+                  <dl className="grid gap-x-10 gap-y-1 sm:grid-cols-2">
+                    {visibleFields.map((f) => {
+                      const Icon = resolveIcon(f.icon);
+                      return (
+                        <div key={f.key} className="flex items-center gap-4 py-3">
+                          <Icon size={24} strokeWidth={1.5} aria-hidden className="shrink-0 text-foreground" />
+                          <div className="flex min-w-0 flex-col">
+                            <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                            <dd className="truncate font-medium text-foreground">
+                              {displayValue(attributes[f.key])}
+                            </dd>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </dl>
                 </section>
               </>
@@ -299,13 +305,14 @@ export default async function ListingDetailPage({
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
   return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="truncate font-semibold tabular-nums text-foreground">
-        {value}
-      </dd>
+    <div className="flex min-w-0 items-start gap-3">
+      <Icon size={22} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-foreground" />
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <dt className="text-sm text-muted-foreground">{label}</dt>
+        <dd className="truncate font-semibold tabular-nums text-foreground">{value}</dd>
+      </div>
     </div>
   );
 }

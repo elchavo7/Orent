@@ -1,6 +1,16 @@
 "use client";
 
-import { Menu as MenuIcon } from "lucide-react";
+import {
+  CalendarCheck,
+  CircleUserRound,
+  LogIn,
+  LogOut,
+  Menu as MenuIcon,
+  PlusCircle,
+  Settings2,
+  UserPlus,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/ui/avatar";
@@ -31,20 +41,29 @@ export function UserMenu({
     router.refresh();
   }
 
+  // Icon + text, like Airbnb's account menu — the icon is decorative, the
+  // text stays the accessible name.
+  const withIcon = (Icon: LucideIcon, text: string) => (
+    <span className="flex items-center gap-3">
+      <Icon size={18} strokeWidth={1.5} aria-hidden className="shrink-0" />
+      {text}
+    </span>
+  );
+
   const items: MenuItem[] = email
     ? [
-        { href: "/bookings", label: t("myBookings"), emphasis: true },
-        { href: "/account", label: t("account") },
-        { href: "/listings/new", label: t("listItem") },
-        ...(isAdmin ? [{ href: "/admin/settings", label: t("admin") }] : []),
+        { href: "/bookings", label: withIcon(CalendarCheck, t("myBookings")), emphasis: true },
+        { href: "/account", label: withIcon(CircleUserRound, t("account")) },
+        { href: "/listings/new", label: withIcon(PlusCircle, t("listItem")) },
+        ...(isAdmin ? [{ href: "/admin/settings", label: withIcon(Settings2, t("admin")) }] : []),
         { type: "separator" },
-        { type: "button", label: t("signOut"), onSelect: () => void signOut() },
+        { type: "button", label: withIcon(LogOut, t("signOut")), onSelect: () => void signOut() },
       ]
     : [
-        { href: "/sign-up", label: t("signUp"), emphasis: true },
-        { href: "/sign-in", label: t("signIn") },
+        { href: "/sign-up", label: withIcon(UserPlus, t("signUp")), emphasis: true },
+        { href: "/sign-in", label: withIcon(LogIn, t("signIn")) },
         { type: "separator" },
-        { href: "/listings/new", label: t("listItem") },
+        { href: "/listings/new", label: withIcon(PlusCircle, t("listItem")) },
       ];
 
   return (

@@ -1,11 +1,13 @@
 import { and, eq, gte, ilike, lte, type SQL } from "drizzle-orm";
-import { SearchX, X } from "lucide-react";
+import { LayoutGrid, SearchX, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ListingCard } from "@/components/ui/listing-card";
+import { LISTING_GRID, ListingCard } from "@/components/ui/listing-card";
+import type { CategorySchemaDefinition } from "@/lib/categories";
 import { getDb } from "@/lib/db";
+import { resolveIcon } from "@/lib/icons";
 import {
   formatDate,
   formatDateRange,
@@ -13,7 +15,7 @@ import {
   formatShekels,
 } from "@/lib/format";
 import { categories, listings } from "@/lib/schema";
-import { CategoryChips } from "../_components/category-chips";
+import { CategoryTabs } from "../_components/category-chips";
 import {
   ListingFilters,
   type FilterValues,
@@ -60,6 +62,7 @@ export default async function ListingsPage({
       id: categories.id,
       nameHe: categories.nameHe,
       nameEn: categories.nameEn,
+      schemaDefinition: categories.schemaDefinition,
     })
     .from(categories);
 
@@ -136,20 +139,22 @@ export default async function ListingsPage({
 
   return (
     <main className="flex flex-1 flex-col pb-16">
-      <Container className="flex flex-col gap-6 pt-6 sm:pt-8">
+      <Container size="wide" className="flex flex-col gap-6 pt-6 sm:pt-8">
         <div className="flex items-center gap-3 sm:gap-4">
-          <CategoryChips
+          <CategoryTabs
             label={t("categoriesLabel")}
             className="flex-1"
             items={[
               {
                 href: browseHref(values, { category: "" }),
                 label: t("allChip"),
+                icon: LayoutGrid,
                 active: !values.category,
               },
               ...allCategories.map((c) => ({
                 href: browseHref(values, { category: String(c.id) }),
                 label: categoryName(c),
+                icon: resolveIcon((c.schemaDefinition as CategorySchemaDefinition).icon),
                 active: values.category === String(c.id),
               })),
             ]}
@@ -211,7 +216,7 @@ export default async function ListingsPage({
             className="py-16"
           />
         ) : (
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <ul className={LISTING_GRID}>
             {results.map((listing) => (
               <li key={listing.id}>
                 {/* title is user-generated content — rendered exactly as authored, never translated */}

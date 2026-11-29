@@ -1,11 +1,13 @@
+import { count, desc, eq } from "drizzle-orm";
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { isAdminEmail } from "@/lib/auth/guards";
+import type { CategorySchemaDefinition } from "@/lib/categories";
 import { getDb } from "@/lib/db";
-import { categories } from "@/lib/schema";
+import { categories, listings } from "@/lib/schema";
 import { createClient } from "@/lib/supabase/server";
 import { LocaleSwitcher } from "../locale-switcher";
 import { SearchPill } from "./search-pill";
@@ -23,22 +25,46 @@ export async function SiteHeader() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Same columns the browse page selects — names only, for the search select.
-  const allCategories = await getDb()
-    .select({
-      id: categories.id,
-      nameHe: categories.nameHe,
-      nameEn: categories.nameEn,
-    })
-    .from(categories);
+  const db = getDb();
+  const published = eq(listings.status, "published");
+
+  // Search panel data — public columns only (never location_exact):
+  // categories with their data-driven icon and how many published items
+  // each has, and the areas that actually have published items.
+  const [allCategories, categoryCounts, areaCounts] = await Promise.all([
+    db
+      .select({
+        id: categories.id,
+        nameHe: categories.nameHe,
+        nameEn: categories.nameEn,
+        schemaDefinition: categories.schemaDefinition,
+      })
+      .from(categories),
+    db
+      .select({ categoryId: listings.categoryId, count: count() })
+      .from(listings)
+      .where(published)
+      .groupBy(listings.categoryId),
+    db
+      .select({ area: listings.locationArea, count: count() })
+      .from(listings)
+      .where(published)
+      .groupBy(listings.locationArea)
+      .orderBy(desc(count()))
+      .limit(50),
+  ]);
+  const countByCategory = new Map(categoryCounts.map((r) => [r.categoryId, r.count]));
   const searchCategories = allCategories.map((c) => ({
     id: c.id,
     name: locale === "en" ? c.nameEn : c.nameHe,
+    icon: (c.schemaDefinition as CategorySchemaDefinition).icon ?? null,
+    count: countByCategory.get(c.id) ?? 0,
   }));
+  const searchAreas = areaCounts.map((r) => ({ name: r.area, count: r.count }));
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-[4.5rem] items-center gap-3 sm:gap-4 lg:h-20">
+      <Container size="wide" className="flex h-[4.5rem] items-center gap-3 sm:gap-4 lg:h-20">
         <div className="flex shrink-0 lg:flex-1">
           <Link
             href="/"
@@ -52,7 +78,7 @@ export async function SiteHeader() {
 
         <div className="flex min-w-0 flex-1 justify-center lg:flex-none">
           <Suspense>
-            <SearchPill categories={searchCategories} />
+            <SearchPill categories={searchCategories} areas={searchAreas} />
           </Suspense>
         </div>
 

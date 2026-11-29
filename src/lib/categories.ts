@@ -10,10 +10,14 @@ export type CategoryField = {
   required: boolean;
   depositRequired?: boolean;
   options?: string[];
+  /** Optional display icon name — must be a key of ICONS in src/lib/icons.ts. */
+  icon?: string;
 };
 
 export type CategorySchemaDefinition = {
   fields: CategoryField[];
+  /** Optional display icon for the category itself (tabs, search, cards). */
+  icon?: string;
 };
 
 // Validates `raw` (always a string or boolean from form inputs) against a

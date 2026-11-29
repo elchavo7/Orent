@@ -60,7 +60,26 @@
       "datesNote": "סינון לפי תאריכים עדיין לא פעיל — כרגע מוצגים כל הפריטים.",
       "submit": "חיפוש",
       "trigger": "חיפוש לפי עיר או קטגוריה",
-      "dialogTitle": "חיפוש"
+      "dialogTitle": "חיפוש",
+      "whatLabel": "מה",
+      "whereLabel": "איפה",
+      "whenLabel": "מתי",
+      "whatPlaceholder": "כל הקטגוריות",
+      "datesPlaceholder": "הוספת תאריכים",
+      "categoryPanelTitle": "מה אתם מחפשים?",
+      "areaPanelTitle": "אזורים עם פריטים",
+      "anywhere": "בכל מקום",
+      "anywhereHint": "כל האזורים בישראל",
+      "itemsCount": "{count, plural, one {פריט אחד} other {# פריטים}}",
+      "searchFor": "חיפוש ״{query}״",
+      "searchForHint": "חיפוש חופשי לפי שם עיר או שכונה",
+      "noAreaMatch": "אין עדיין פריטים באזור הזה",
+      "clear": "ניקוי",
+      "clearField": "ניקוי השדה",
+      "prevMonth": "החודש הקודם",
+      "nextMonth": "החודש הבא",
+      "pickEnd": "בחרו תאריך סיום",
+      "pickStart": "בחרו תאריך התחלה"
     }
   },
   "auth": {

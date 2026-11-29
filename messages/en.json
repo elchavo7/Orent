@@ -60,7 +60,26 @@
       "datesNote": "Date filtering isn't active yet — all items are shown for now.",
       "submit": "Search",
       "trigger": "Search by city or category",
-      "dialogTitle": "Search"
+      "dialogTitle": "Search",
+      "whatLabel": "What",
+      "whereLabel": "Where",
+      "whenLabel": "When",
+      "whatPlaceholder": "All categories",
+      "datesPlaceholder": "Add dates",
+      "categoryPanelTitle": "What are you looking for?",
+      "areaPanelTitle": "Areas with items",
+      "anywhere": "Anywhere",
+      "anywhereHint": "All areas in Israel",
+      "itemsCount": "{count, plural, one {1 item} other {# items}}",
+      "searchFor": "Search “{query}”",
+      "searchForHint": "Free search by city or neighborhood",
+      "noAreaMatch": "No items in this area yet",
+      "clear": "Clear",
+      "clearField": "Clear field",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "pickEnd": "Pick an end date",
+      "pickStart": "Pick a start date"
     }
   },
   "auth": {

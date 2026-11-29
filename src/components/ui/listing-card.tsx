@@ -28,9 +28,9 @@ export function ListingCard({
   return (
     <Link
       href={href}
-      className={clsx("group flex flex-col gap-3 rounded-xl focus-visible:outline-offset-4", className)}
+      className={clsx("group flex min-w-0 flex-col gap-2.5 rounded-xl focus-visible:outline-offset-4", className)}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-muted">
+      <div className="relative aspect-[20/19] w-full overflow-hidden rounded-xl bg-surface-muted">
         {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- public storage URL, arbitrary host
           <img
@@ -45,15 +45,15 @@ export function ListingCard({
           </div>
         )}
         {badge && (
-          <span className="absolute start-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-900 shadow-card">
+          <span className="absolute start-2.5 top-2.5 max-w-[calc(100%-1.25rem)] truncate rounded-full bg-white px-2.5 py-1 text-[0.6875rem] font-semibold leading-none text-neutral-900 shadow-card">
             {badge}
           </span>
         )}
       </div>
-      <div className="flex flex-col gap-0.5 px-0.5 text-[0.9375rem]">
+      <div className="flex flex-col px-0.5 text-sm leading-snug">
         <span className="truncate font-semibold text-foreground">{title}</span>
         {subtitle && <span className="truncate text-muted-foreground">{subtitle}</span>}
-        <span className="mt-1 text-foreground">
+        <span className="mt-0.5 text-foreground">
           <span className="font-semibold tabular-nums">{price}</span>{" "}
           <span className="text-muted-foreground">{perDayLabel}</span>
         </span>
@@ -61,3 +61,8 @@ export function ListingCard({
     </Link>
   );
 }
+
+// Shared responsive grid for listing cards — Airbnb density: 2 per row on
+// phones, ~180px cards from tablet up — 7 per row at 1440px like Airbnb.
+export const LISTING_GRID =
+  "grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 wide:grid-cols-7";
