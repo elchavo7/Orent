@@ -530,6 +530,9 @@
         },
         "payments": {
           "title": "תשלומים"
+        },
+        "verification": {
+          "title": "אימות"
         }
       },
       "commissionRate": "עמלת פלטפורמה (%)",
@@ -546,7 +549,9 @@
       "liveWarning": "מצב תשלומים אמיתי (live) עדיין לא מחובר בפועל ל-Tranzila. המימוש הנוכחי הוא stub, עד לאישור מנגנון התשלום מול הספק.",
       "save": "שמירה",
       "saving": "שומר…",
-      "saved": "נשמר."
+      "saved": "נשמר.",
+      "phoneVerificationToggle": "חובת אימות טלפון",
+      "phoneVerificationHint": "כשהאפשרות כבויה, אפשר לפרסם ולהזמין בלי לאמת מספר טלפון. יש להפעיל מחדש אחרי הגדרת SMS."
     },
     "listings": {
       "title": "ניהול מודעות",

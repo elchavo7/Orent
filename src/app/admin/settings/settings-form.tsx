@@ -19,6 +19,7 @@ type Props = {
   claimWindowHours: number;
   listingModerationEnabled: boolean;
   paymentMode: string;
+  phoneVerificationRequired: boolean;
 };
 
 // Visual grouping only — same fields, same validation, same server action.
@@ -44,6 +45,44 @@ function FieldGroup({
   );
 }
 
+function SwitchRow({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="flex cursor-pointer items-center justify-between gap-6">
+      <span className="flex flex-col gap-1">
+        <span className="text-base font-medium text-foreground">{label}</span>
+        <span className="text-sm text-muted-foreground">{hint}</span>
+      </span>
+      {/* Switch: a real checkbox (sr-only) driving the visual track. */}
+      <span className="relative inline-flex h-8 w-12 shrink-0 items-center">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          className="peer sr-only"
+        />
+        <span className="h-8 w-12 rounded-full bg-border-strong transition-colors duration-200 peer-checked:bg-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground" />
+        <span
+          className={clsx(
+            "absolute start-1 top-1 h-6 w-6 rounded-full bg-surface shadow-card transition-transform duration-200 ease-out",
+            "ltr:peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4",
+          )}
+        />
+      </span>
+    </label>
+  );
+}
+
 export function SettingsForm(initial: Props) {
   const t = useTranslations("admin.settings");
   const router = useRouter();
@@ -56,6 +95,9 @@ export function SettingsForm(initial: Props) {
     initial.listingModerationEnabled,
   );
   const [paymentMode, setPaymentMode] = useState(initial.paymentMode);
+  const [phoneVerificationRequired, setPhoneVerificationRequired] = useState(
+    initial.phoneVerificationRequired,
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -71,6 +113,7 @@ export function SettingsForm(initial: Props) {
       claimWindowHours: Number(claimWindowHours),
       listingModerationEnabled,
       paymentMode: paymentMode as "mock" | "live",
+      phoneVerificationRequired,
     });
     setLoading(false);
     if (!result.ok) {
@@ -123,29 +166,21 @@ export function SettingsForm(initial: Props) {
       </FieldGroup>
 
       <FieldGroup title={t("groups.moderation.title")}>
-        <label className="flex cursor-pointer items-center justify-between gap-6">
-          <span className="flex flex-col gap-1">
-            <span className="text-base font-medium text-foreground">{t("moderationToggle")}</span>
-            <span className="text-sm text-muted-foreground">{t("moderationHint")}</span>
-          </span>
-          {/* Switch: a real checkbox (sr-only) driving the visual track. */}
-          <span className="relative inline-flex h-8 w-12 shrink-0 items-center">
-            <input
-              type="checkbox"
-              role="switch"
-              checked={listingModerationEnabled}
-              onChange={(e) => setListingModerationEnabled(e.target.checked)}
-              className="peer sr-only"
-            />
-            <span className="h-8 w-12 rounded-full bg-border-strong transition-colors duration-200 peer-checked:bg-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground" />
-            <span
-              className={clsx(
-                "absolute start-1 top-1 h-6 w-6 rounded-full bg-surface shadow-card transition-transform duration-200 ease-out",
-                "ltr:peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4",
-              )}
-            />
-          </span>
-        </label>
+        <SwitchRow
+          label={t("moderationToggle")}
+          hint={t("moderationHint")}
+          checked={listingModerationEnabled}
+          onChange={setListingModerationEnabled}
+        />
+      </FieldGroup>
+
+      <FieldGroup title={t("groups.verification.title")}>
+        <SwitchRow
+          label={t("phoneVerificationToggle")}
+          hint={t("phoneVerificationHint")}
+          checked={phoneVerificationRequired}
+          onChange={setPhoneVerificationRequired}
+        />
       </FieldGroup>
 
       <FieldGroup title={t("groups.payments.title")}>

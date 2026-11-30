@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "phone_verification_required" boolean DEFAULT true NOT NULL;

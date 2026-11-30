@@ -530,6 +530,9 @@
         },
         "payments": {
           "title": "Payments"
+        },
+        "verification": {
+          "title": "Verification"
         }
       },
       "commissionRate": "Platform commission (%)",
@@ -546,7 +549,9 @@
       "liveWarning": "Live payment mode isn't actually connected to Tranzila yet. The current implementation is a stub until the payment flow is confirmed with the vendor.",
       "save": "Save",
       "saving": "Saving…",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "phoneVerificationToggle": "Require phone verification",
+      "phoneVerificationHint": "When off, users can list and book without verifying a phone number. Keep on once SMS is set up."
     },
     "listings": {
       "title": "Listings",

@@ -1,11 +1,18 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { users } from "@/lib/schema";
+import { settings, users } from "@/lib/schema";
 
 // Called before allowing listing creation (src/app/listings/new) and
 // booking requests (src/app/listings/[id]/booking-actions.ts).
+// Always passes when the admin has turned the requirement off in settings.
 export async function requirePhoneVerified(userId: string): Promise<boolean> {
   const db = getDb();
+  const [config] = await db
+    .select({ required: settings.phoneVerificationRequired })
+    .from(settings)
+    .where(eq(settings.id, 1))
+    .limit(1);
+  if (config && !config.required) return true;
   const [row] = await db
     .select({ phoneVerified: users.phoneVerified })
     .from(users)

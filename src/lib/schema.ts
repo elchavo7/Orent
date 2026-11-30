@@ -177,6 +177,10 @@ export const settings = pgTable("settings", {
     .default(false)
     .notNull(),
   paymentMode: text("payment_mode").default("mock").notNull(),
+  // Off only while SMS OTP isn't set up yet (pilot testing).
+  phoneVerificationRequired: boolean("phone_verification_required")
+    .default(true)
+    .notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

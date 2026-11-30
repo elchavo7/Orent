@@ -21,6 +21,7 @@ export default async function AdminSettingsPage() {
         claimWindowHours={row?.claimWindowHours ?? 48}
         listingModerationEnabled={row?.listingModerationEnabled ?? false}
         paymentMode={row?.paymentMode ?? "mock"}
+        phoneVerificationRequired={row?.phoneVerificationRequired ?? true}
       />
     </Container>
   );

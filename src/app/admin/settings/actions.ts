@@ -14,6 +14,7 @@ type SettingsInput = {
   claimWindowHours: number;
   listingModerationEnabled: boolean;
   paymentMode: "mock" | "live";
+  phoneVerificationRequired: boolean;
 };
 
 export async function updateSettings(input: SettingsInput): Promise<Result> {
@@ -29,7 +30,8 @@ export async function updateSettings(input: SettingsInput): Promise<Result> {
     !Number.isFinite(Number(input.commissionRate)) ||
     !Number.isInteger(input.cancellationCutoffHours) ||
     !Number.isInteger(input.claimWindowHours) ||
-    (input.paymentMode !== "mock" && input.paymentMode !== "live")
+    (input.paymentMode !== "mock" && input.paymentMode !== "live") ||
+    typeof input.phoneVerificationRequired !== "boolean"
   ) {
     return { ok: false, error: "קלט לא תקין" };
   }
