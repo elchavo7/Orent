@@ -46,3 +46,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# OAuth client secrets downloaded from Google Cloud — never commit
+client_secret_*.json
+
+# Windows download metadata (WSL)
+*:Zone.Identifier
