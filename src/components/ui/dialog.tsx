@@ -69,7 +69,7 @@ export function Dialog({
     >
       {open && (
         <>
-          <header className="relative flex min-h-16 items-center justify-center border-b border-border px-14 py-4 text-center">
+          <header className="relative flex min-h-16 shrink-0 items-center justify-center border-b border-border px-14 py-4 text-center">
             <button
               type="button"
               onClick={onClose}
@@ -85,9 +85,12 @@ export function Dialog({
               {description && <p className="text-sm text-muted-foreground">{description}</p>}
             </div>
           </header>
-          <div className="flex-1 overflow-y-auto px-6 py-6">{children}</div>
+          {/* flex-auto + min-h-0, not flex-1: iOS Safari resolves flex-1's 0%
+              basis to zero inside a max-height-only flex column, collapsing
+              the body so only header + footer show at the bottom. */}
+          <div className="min-h-0 flex-auto overflow-y-auto px-6 py-6">{children}</div>
           {footer && (
-            <footer className="flex items-center justify-between gap-3 border-t border-border px-6 py-4">
+            <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-border px-6 py-4">
               {footer}
             </footer>
           )}
